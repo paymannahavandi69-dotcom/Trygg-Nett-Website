@@ -6,9 +6,11 @@ from utils.scraper_tool import search_web, scrape_website
 load_dotenv()
 
 def get_new_crew():
-    local_llm = LLM(
-        model="ollama/llama3.2",
-        base_url="http://localhost:11434"
+    # Switch back to Groq for cloud deployment
+    groq_llm = LLM(
+        model="groq/openai/gpt-oss-20b",
+        api_key=os.getenv("GROQ_API_KEY"),
+        base_url="https://api.groq.com/openai/v1"
     )
 
     researcher = Agent(
@@ -17,7 +19,7 @@ def get_new_crew():
         backstory='Du er en ekspert på å analysere IT-markedet i Norge. Du bruker både søkeverktøy og avansert skraping for å få informasjon.',
         verbose=True,
         allow_delegation=False,
-        llm=local_llm,
+        llm=groq_llm,
         tools=[search_web, scrape_website]
     )
 
@@ -27,7 +29,7 @@ def get_new_crew():
         backstory='Du er en dyktig forretningsforfatter som skriver tydelige rapporter på norsk.',
         verbose=True,
         allow_delegation=False,
-        llm=local_llm
+        llm=groq_llm
     )
 
     research_task = Task(
