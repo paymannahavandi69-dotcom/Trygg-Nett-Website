@@ -1,5 +1,4 @@
-from fastapi import FastAPI, Depends, HTTPException, status, File, UploadFile
-from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from fastapi import FastAPI, HTTPException, status, File, UploadFile
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from langchain_groq import ChatGroq
@@ -18,14 +17,12 @@ import base64
 from dotenv import load_dotenv
 
 from agents.crew_setup import get_new_crew
-from backend.database import SessionLocal, User, Report
-from utils.auth import get_password_hash, verify_password, create_access_token
+from backend.database import SessionLocal, Report
 from utils.guardrails import is_prompt_safe
 
 load_dotenv()
 
 app = FastAPI(title="Trygg Nett API")
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/login")
 
 def get_db():
     db = SessionLocal()
@@ -33,20 +30,6 @@ def get_db():
         yield db
     finally:
         db.close()
-
-def create_default_user():
-    db = SessionLocal()
-    try:
-        user = db.query(User).filter(User.username == "admin").first()
-        if not user:
-            hashed_pw = get_password_hash("1234")
-            new_user = User(username="admin", hashed_password=hashed_pw)
-            db.add(new_user)
-            db.commit()
-    finally:
-        db.close()
-
-create_default_user()
 
 def setup_rag():
     loader = TextLoader("data/trygg_nett_info.txt", encoding="utf-8")
@@ -65,32 +48,8 @@ class ChatRequest(BaseModel):
 class AudioRequest(BaseModel):
     text: str
 
-class UserCreate(BaseModel):
-    username: str
-    password: str
-
-@app.post("/api/register")
-def register_user(user: UserCreate, db: Session = Depends(get_db)):
-    db_user = db.query(User).filter(User.username == user.username).first()
-    if db_user:
-        raise HTTPException(status_code=400, detail="Brukernavnet er allerede registrert")
-    hashed_pw = get_password_hash(user.password)
-    new_user = User(username=user.username, hashed_password=hashed_pw)
-    db.add(new_user)
-    db.commit()
-    db.refresh(new_user)
-    return {"melding": "Brukeren ble opprettet"}
-
-@app.post("/api/login")
-def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
-    user = db.query(User).filter(User.username == form_data.username).first()
-    if not user or not verify_password(form_data.password, user.hashed_password):
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Feil brukernavn eller passord")
-    access_token = create_access_token(data={"sub": user.username})
-    return {"access_token": access_token, "token_type": "bearer"}
-
 @app.post("/api/generate-report")
-def generate_report(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
+def generate_report(db: Session = Depends(get_db)):
     try:
         fresh_crew = get_new_crew()
         result = fresh_crew.kickoff()
@@ -103,7 +62,7 @@ def generate_report(token: str = Depends(oauth2_scheme), db: Session = Depends(g
         return {"error": str(e)}
 
 @app.get("/api/reports/history")
-def get_report_history(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
+def get_report_history(db: Session = Depends(get_db)):
     reports = db.query(Report).order_by(Report.created_at.desc()).all()
     return [{"id": r.id, "content": r.content, "created_at": r.created_at.strftime("%Y-%m-%d %H:%M")} for r in reports]
 
@@ -143,7 +102,7 @@ Spørsmål: {question}
         return {"error": str(e)}
 
 @app.post("/api/ocr")
-async def ocr_image(file: UploadFile = File(...), token: str = Depends(oauth2_scheme)):
+async def ocr_image(file: UploadFile = File(...)):
     try:
         content = await file.read()
         base64_image = base64.b64encode(content).decode('utf-8')

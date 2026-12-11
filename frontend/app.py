@@ -72,7 +72,6 @@ custom_css = """
         color: white !important;
     }
     
-    /* FIXED ALERTS (Success/Error Messages) */
     [data-testid="stAlert"] {
         background-color: rgba(30, 41, 59, 0.9) !important;
         border: 1px solid rgba(255,255,255,0.2) !important;
@@ -122,13 +121,6 @@ custom_css = """
         transition: background-color 5000s ease-in-out 0s;
     }
     
-    div[data-testid="stForm"] {
-        background: rgba(30, 41, 59, 0.8) !important;
-        border: 1px solid rgba(255,255,255,0.1) !important;
-        border-radius: 20px !important;
-        padding: 30px;
-    }
-    
     [data-testid="stExpander"] {
         background-color: rgba(30, 41, 59, 0.6) !important;
         border: 1px solid rgba(255,255,255,0.1) !important;
@@ -147,70 +139,11 @@ custom_css = """
         border: 1px solid rgba(255,255,255,0.05) !important;
         border-radius: 15px !important;
     }
-    
-    .login-container {
-        background: rgba(30, 41, 59, 0.5);
-        backdrop-filter: blur(20px);
-        border: 1px solid rgba(255,255,255,0.1);
-        border-radius: 20px;
-        padding: 40px;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-        margin-top: 50px;
-    }
 </style>
 """
 st.markdown(custom_css, unsafe_allow_html=True)
 
-if "token" not in st.session_state:
-    st.session_state.token = None
-
-if st.session_state.token is None:
-    col1, col2, col3 = st.columns([1, 1.5, 1])
-    with col2:
-        st.markdown("<div class='login-container'>", unsafe_allow_html=True)
-        st.markdown("<h1 style='text-align: center; font-size: 2.5rem; margin-bottom: 10px;'>🛡️ Trygg Nett</h1>", unsafe_allow_html=True)
-        st.markdown("<p style='text-align: center; color: #94a3b8; margin-bottom: 30px;'>Logg inn eller opprett en konto</p>", unsafe_allow_html=True)
-        
-        tab_login, tab_register = st.tabs(["Logg inn", "Registrer deg"])
-        
-        with tab_login:
-            with st.form("login_form"):
-                username = st.text_input("Brukernavn", placeholder="Skriv inn brukernavn...")
-                password = st.text_input("Passord", type="password", placeholder="Skriv inn passord...")
-                submit_button = st.form_submit_button("Logg inn", use_container_width=True)
-                
-                if submit_button:
-                    try:
-                        response = requests.post("http://127.0.0.1:8000/api/login", data={"username": username, "password": password}, timeout=10)
-                        if response.status_code == 200:
-                            st.session_state.token = response.json()["access_token"]
-                            st.session_state.username = username
-                            st.success("Innlogging vellykket!")
-                            st.rerun()
-                        else:
-                            st.error("Feil brukernavn eller passord.")
-                    except Exception as e:
-                        st.error(f"Kunne ikke koble til serveren: {e}")
-                        
-        with tab_register:
-            with st.form("register_form"):
-                new_username = st.text_input("Nytt brukernavn", placeholder="Velg et brukernavn...")
-                new_password = st.text_input("Nytt passord", type="password", placeholder="Velg et passord...")
-                register_button = st.form_submit_button("Opprett konto", use_container_width=True)
-                
-                if register_button:
-                    try:
-                        response = requests.post("http://127.0.0.1:8000/api/register", json={"username": new_username, "password": new_password}, timeout=10)
-                        if response.status_code == 200:
-                            st.success("Kontoen ble opprettet! Du kan nå logge inn.")
-                        else:
-                            st.error(f"Feil: {response.json().get('detail')}")
-                    except Exception as e:
-                        st.error(f"Kunne ikke koble til serveren: {e}")
-                        
-        st.markdown("</div>", unsafe_allow_html=True)
-    st.stop()
-
+# --- Main App (Direct Access, No Login) ---
 with st.sidebar:
     st.markdown("<h2 style='text-align: center; color: #f8fafc;'>Trygg Nett AI</h2>", unsafe_allow_html=True)
     st.markdown("<p style='text-align: center; color: #94a3b8; font-size: 0.9rem;'>Advanced AI System</p>", unsafe_allow_html=True)
@@ -248,15 +181,8 @@ with st.sidebar:
     st.markdown("**Payman Nahavandi**")
     st.markdown("Python | AI | Backend")
     st.markdown("[GitHub Profil](https://github.com/paymannahavandi69-dotcom)")
-    st.markdown("---")
-    
-    if st.button("Logg ut", use_container_width=True):
-        st.session_state.token = None
-        st.session_state.username = None
-        st.rerun()
 
-user_name = st.session_state.get("username", "Admin")
-st.markdown(f"<h1 style='text-align: left; margin-bottom: 30px;'>Velkommen tilbake, {user_name}! 👋</h1>", unsafe_allow_html=True)
+st.markdown("<h1 style='text-align: left; margin-bottom: 30px;'>Velkommen til Trygg Nett AI! 👋</h1>", unsafe_allow_html=True)
 
 tab1, tab2, tab3 = st.tabs(["🤖 AI-Assistent (RAG)", "📊 Konkurrentanalyse (CrewAI)", "📄 Dokumentanalyse (OCR)"])
 
@@ -302,8 +228,7 @@ with tab2:
         if st.button("Generer Ny Rapport", use_container_width=True):
             with st.spinner("CrewAI jobber... Dette kan ta opptil 10 minutter på lokal maskin."):
                 try:
-                    headers = {"Authorization": f"Bearer {st.session_state.token}"}
-                    response = requests.post("http://127.0.0.1:8000/api/generate-report", headers=headers, timeout=600)
+                    response = requests.post("http://127.0.0.1:8000/api/generate-report", timeout=600)
                     
                     if response.status_code == 200:
                         data = response.json()
@@ -312,10 +237,6 @@ with tab2:
                             st.success("Ny rapport generert og lagret!")
                         else:
                             st.error(f"Feil fra backend: {data.get('error')}")
-                    elif response.status_code == 401:
-                        st.error("Økten din har utløpt. Vennligst logg inn på nytt.")
-                        st.session_state.token = None
-                        st.rerun()
                 except requests.exceptions.Timeout:
                     st.error("Forespørselen tok for lang tid (over 10 minutter).")
                 except Exception as e:
@@ -345,8 +266,7 @@ with tab2:
         
         if st.button("Oppdater Historikk", use_container_width=True):
             try:
-                headers = {"Authorization": f"Bearer {st.session_state.token}"}
-                response = requests.get("http://127.0.0.1:8000/api/reports/history", headers=headers, timeout=10)
+                response = requests.get("http://127.0.0.1:8000/api/reports/history", timeout=10)
                 if response.status_code == 200:
                     st.session_state.historikk = response.json()
                 else:
@@ -371,10 +291,9 @@ with tab3:
         if st.button("Analyser Bilde", use_container_width=True):
             with st.spinner("AI analyserer bildet..."):
                 try:
-                    headers = {"Authorization": f"Bearer {st.session_state.token}"}
                     files = {"file": (uploaded_file.name, uploaded_file.getvalue(), uploaded_file.type)}
                     
-                    response = requests.post("http://127.0.0.1:8000/api/ocr", headers=headers, files=files, timeout=60)
+                    response = requests.post("http://127.0.0.1:8000/api/ocr", files=files, timeout=60)
                     
                     if response.status_code == 200:
                         data = response.json()
