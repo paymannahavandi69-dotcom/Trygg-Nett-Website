@@ -6,7 +6,6 @@ from utils.scraper_tool import search_web, scrape_website
 load_dotenv()
 
 def get_new_crew():
-    # Switch back to Groq for cloud deployment
     groq_llm = LLM(
         model="groq/openai/gpt-oss-20b",
         api_key=os.getenv("GROQ_API_KEY"),

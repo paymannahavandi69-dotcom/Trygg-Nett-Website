@@ -1,11 +1,32 @@
 import streamlit as st
 import requests
+import threading
+import uvicorn
+import time
+import os
+import sys
+from dotenv import load_dotenv
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from backend.main import app as fastapi_app
+
+load_dotenv()
+
+@st.cache_resource
+def start_backend():
+    def run():
+        uvicorn.run(fastapi_app, host="127.0.0.1", port=8000, log_level="warning")
+    thread = threading.Thread(target=run, daemon=True)
+    thread.start()
+    time.sleep(3) 
+    return True
+
+start_backend()
 
 st.set_page_config(page_title="Trygg Nett AI Panel", page_icon="🛡️", layout="wide")
 
 custom_css = """
 <style>
-    /* 1. Main Background & General Text Colors */
     .stApp {
         background: linear-gradient(135deg, #0b0f19 0%, #1a2332 100%);
         color: #e2e8f0;
@@ -15,7 +36,6 @@ custom_css = """
     footer {visibility: hidden;}
     header {visibility: hidden;}
     
-    /* Force all general text to be light */
     p, span, label, div {
         color: #e2e8f0 !important;
     }
@@ -24,7 +44,6 @@ custom_css = """
         font-weight: 700 !important;
     }
 
-    /* 2. Sidebar Styling */
     [data-testid="stSidebar"] {
         background-color: rgba(15, 23, 42, 0.8) !important;
         backdrop-filter: blur(15px);
@@ -37,7 +56,6 @@ custom_css = """
         color: #f8fafc !important;
     }
 
-    /* 3. Buttons */
     .stButton>button {
         background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
         color: white !important;
@@ -54,7 +72,6 @@ custom_css = """
         color: white !important;
     }
     
-    /* 4. Tabs */
     .stTabs [data-baseweb="tab-list"] {
         gap: 10px;
         background-color: transparent;
@@ -78,16 +95,13 @@ custom_css = """
         font-weight: 600;
     }
     
-    /* 5. FIXED INPUTS & LOGIN FORM (Autofill issue) */
     input, textarea {
         background-color: #1e293b !important;
         border: 1px solid #334155 !important;
         color: #f8fafc !important;
-        -webkit-text-fill-color: #f8fafc !important; /* Force text color */
+        -webkit-text-fill-color: #f8fafc !important;
         border-radius: 10px !important;
     }
-    
-    /* Fix Chrome Autofill turning background white */
     input:-webkit-autofill,
     input:-webkit-autofill:hover, 
     input:-webkit-autofill:focus, 
@@ -104,7 +118,6 @@ custom_css = """
         padding: 30px;
     }
     
-    /* 6. Expanders in Sidebar */
     [data-testid="stExpander"] {
         background-color: rgba(30, 41, 59, 0.6) !important;
         border: 1px solid rgba(255,255,255,0.1) !important;
@@ -118,14 +131,12 @@ custom_css = """
         padding-top: 10px;
     }
     
-    /* 7. Chat Messages */
     [data-testid="stChatMessage"] {
         background-color: rgba(30, 41, 59, 0.5) !important;
         border: 1px solid rgba(255,255,255,0.05) !important;
         border-radius: 15px !important;
     }
     
-    /* 8. Login Container */
     .login-container {
         background: rgba(30, 41, 59, 0.5);
         backdrop-filter: blur(20px);
