@@ -19,3 +19,4 @@ beautifulsoup4
 langchain-chroma
 langchain-huggingface
 langchain-text-splitters
+edge-tts
