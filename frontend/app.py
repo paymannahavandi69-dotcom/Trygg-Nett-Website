@@ -1,26 +1,140 @@
 import streamlit as st
 import requests
 
-st.set_page_config(page_title="Trygg Nett AI", page_icon="🛡️", layout="wide")
+st.set_page_config(page_title="Trygg Nett AI Panel", page_icon="🛡️", layout="wide")
 
 custom_css = """
 <style>
+    /* 1. Main Background & General Text Colors */
+    .stApp {
+        background: linear-gradient(135deg, #0b0f19 0%, #1a2332 100%);
+        color: #e2e8f0;
+        font-family: 'Inter', sans-serif;
+    }
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     header {visibility: hidden;}
+    
+    /* Force all general text to be light */
+    p, span, label, div {
+        color: #e2e8f0 !important;
+    }
+    h1, h2, h3, h4 {
+        color: #f8fafc !important;
+        font-weight: 700 !important;
+    }
+
+    /* 2. Sidebar Styling */
+    [data-testid="stSidebar"] {
+        background-color: rgba(15, 23, 42, 0.8) !important;
+        backdrop-filter: blur(15px);
+        border-right: 1px solid rgba(255,255,255,0.05);
+    }
+    [data-testid="stSidebar"] * {
+        color: #cbd5e1 !important;
+    }
+    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3, [data-testid="stSidebar"] strong {
+        color: #f8fafc !important;
+    }
+
+    /* 3. Buttons */
     .stButton>button {
-        background-color: #004c9e;
-        color: white;
-        border-radius: 8px;
+        background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+        color: white !important;
+        border: none;
+        border-radius: 10px;
         padding: 10px 24px;
-        font-weight: bold;
-        transition: all 0.3s;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
     }
     .stButton>button:hover {
-        background-color: #003366;
-        transform: scale(1.02);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+        color: white !important;
     }
-    h1, h2, h3 { color: #003366; }
+    
+    /* 4. Tabs */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 10px;
+        background-color: transparent;
+    }
+    .stTabs [data-baseweb="tab"] {
+        background-color: rgba(255,255,255,0.03);
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: 1px solid rgba(255,255,255,0.05);
+    }
+    .stTabs [data-baseweb="tab"] p {
+        color: #a0aec0 !important;
+    }
+    .stTabs [aria-selected="true"] {
+        background-color: rgba(59, 130, 246, 0.15) !important;
+        border: 1px solid rgba(59, 130, 246, 0.4) !important;
+        box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+    }
+    .stTabs [aria-selected="true"] p {
+        color: #60a5fa !important;
+        font-weight: 600;
+    }
+    
+    /* 5. FIXED INPUTS & LOGIN FORM (Autofill issue) */
+    input, textarea {
+        background-color: #1e293b !important;
+        border: 1px solid #334155 !important;
+        color: #f8fafc !important;
+        -webkit-text-fill-color: #f8fafc !important; /* Force text color */
+        border-radius: 10px !important;
+    }
+    
+    /* Fix Chrome Autofill turning background white */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover, 
+    input:-webkit-autofill:focus, 
+    input:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 30px #1e293b inset !important;
+        -webkit-text-fill-color: #f8fafc !important;
+        transition: background-color 5000s ease-in-out 0s;
+    }
+    
+    div[data-testid="stForm"] {
+        background: rgba(30, 41, 59, 0.8) !important;
+        border: 1px solid rgba(255,255,255,0.1) !important;
+        border-radius: 20px !important;
+        padding: 30px;
+    }
+    
+    /* 6. Expanders in Sidebar */
+    [data-testid="stExpander"] {
+        background-color: rgba(30, 41, 59, 0.6) !important;
+        border: 1px solid rgba(255,255,255,0.1) !important;
+        border-radius: 10px !important;
+        margin-bottom: 10px;
+    }
+    [data-testid="stExpander"] summary {
+        font-weight: 600;
+    }
+    [data-testid="stExpander"] div[role="region"] {
+        padding-top: 10px;
+    }
+    
+    /* 7. Chat Messages */
+    [data-testid="stChatMessage"] {
+        background-color: rgba(30, 41, 59, 0.5) !important;
+        border: 1px solid rgba(255,255,255,0.05) !important;
+        border-radius: 15px !important;
+    }
+    
+    /* 8. Login Container */
+    .login-container {
+        background: rgba(30, 41, 59, 0.5);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        margin-top: 50px;
+    }
 </style>
 """
 st.markdown(custom_css, unsafe_allow_html=True)
@@ -29,41 +143,80 @@ if "token" not in st.session_state:
     st.session_state.token = None
 
 if st.session_state.token is None:
-    st.title("🔐 Logg inn på Trygg Nett")
-    st.write("Vennligst logg inn for å få tilgang til AI-assistenten og konkurrentanalysen.")
-    
-    with st.form("login_form"):
-        username = st.text_input("Brukernavn")
-        password = st.text_input("Passord", type="password")
-        submit_button = st.form_submit_button("Logg inn")
+    col1, col2, col3 = st.columns([1, 1.5, 1])
+    with col2:
+        st.markdown("<div class='login-container'>", unsafe_allow_html=True)
+        st.markdown("<h1 style='text-align: center; font-size: 2.5rem; margin-bottom: 10px;'>🛡️ Trygg Nett</h1>", unsafe_allow_html=True)
+        st.markdown("<p style='text-align: center; color: #94a3b8; margin-bottom: 30px;'>Logg inn på AI-Assistenten</p>", unsafe_allow_html=True)
         
-        if submit_button:
-            try:
-                response = requests.post("http://127.0.0.1:8000/api/login", data={"username": username, "password": password}, timeout=10)
-                if response.status_code == 200:
-                    st.session_state.token = response.json()["access_token"]
-                    st.success("Innlogging vellykket!")
-                    st.rerun()
-                else:
-                    st.error("Feil brukernavn eller passord.")
-            except Exception as e:
-                st.error(f"Kunne ikke koble til serveren: {e}")
+        with st.form("login_form"):
+            username = st.text_input("Brukernavn", placeholder="Skriv inn brukernavn...")
+            password = st.text_input("Passord", type="password", placeholder="Skriv inn passord...")
+            submit_button = st.form_submit_button("Logg inn", use_container_width=True)
+            
+            if submit_button:
+                try:
+                    response = requests.post("http://127.0.0.1:8000/api/login", data={"username": username, "password": password}, timeout=10)
+                    if response.status_code == 200:
+                        st.session_state.token = response.json()["access_token"]
+                        st.session_state.username = username
+                        st.success("Innlogging vellykket!")
+                        st.rerun()
+                    else:
+                        st.error("Feil brukernavn eller passord.")
+                except Exception as e:
+                    st.error(f"Kunne ikke koble til serveren: {e}")
+        st.markdown("</div>", unsafe_allow_html=True)
     st.stop()
 
 with st.sidebar:
-    st.image("https://cdn-icons-png.flaticon.com/512/2885/2885292.png", width=80)
-    st.title("Trygg Nett AI")
+    st.markdown("<h2 style='text-align: center; color: #f8fafc;'>Trygg Nett AI</h2>", unsafe_allow_html=True)
+    st.markdown("<p style='text-align: center; color: #94a3b8; font-size: 0.9rem;'>Advanced AI System</p>", unsafe_allow_html=True)
     st.markdown("---")
-    st.markdown("### Utvikler:")
-    st.markdown("**Payman**")
+    
+    st.markdown("### 🏢 Om Trygg Nett")
+    st.markdown("Din trygge IT-partner. Vi leverer praktiske og tilpassede tekniske løsninger for små og mellomstore bedrifter i Oslo, Akershus og hele Norge.")
+    
+    with st.expander("💻 IT-support"):
+        st.image("https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=300&q=80", use_container_width=True)
+        st.write("Rask og løsningsorientert hjelp når teknologien stopper opp. Vi tilbyr både fjernhjelp og besøk på stedet for å sikre at din bedrift ikke mister verdifull tid.")
+        
+    with st.expander("🌐 Nettverk og server"):
+        st.image("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=300&q=80", use_container_width=True)
+        st.write("Stabile nettverk, sterkt Wi-Fi og solid serverdrift. Vi tar ansvar for hele eller deler av IT-driften, slik at du kan fokusere på din kjernevirksomhet.")
+        
+    with st.expander("📹 Kameraovervåking"):
+        st.image("https://images.unsplash.com/photo-1557862921-37829c790f19?auto=format&fit=crop&w=300&q=80", use_container_width=True)
+        st.write("Trygghet for lokaler, ansatte og verdier. Vi installerer og konfigurerer sikre og pålitelige overvåkingssystemer tilpasset din bedrifts behov.")
+        
+    with st.expander("📊 Møteromssystemer"):
+        st.image("https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=300&q=80", use_container_width=True)
+        st.write("Møterom der alt bare virker – fra første klikk. Vi setter opp og konfigurerer lyd, bilde og skjermdeling slik at møtene blir effektive og problemfrie.")
+        
+    with st.expander("🛡️ IT-sikkerhet og personvern"):
+        st.image("https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=300&q=80", use_container_width=True)
+        st.write("Beskyttelse mot svindel, datatap og cyberangrep. Vi hjelper deg med å sikre dataene dine og oppfylle kravene til personvern (GDPR).")
+        
+    with st.expander("💻 Nettsider og programvare"):
+        st.image("https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=300&q=80", use_container_width=True)
+        st.write("Profesjonelle nettsider og skreddersydd programvare. Vi utvikler løsninger som er enkle å bruke og som løser dine spesifikke forretningsbehov.")
+    
+    st.markdown("---")
+    st.markdown("### 👨‍💻 Utvikler:")
+    st.markdown("**Payman Nahavandi**")
     st.markdown("Python | AI | Backend")
     st.markdown("[GitHub Profil](https://github.com/paymannahavandi69-dotcom)")
     st.markdown("---")
-    if st.button("Logg ut"):
+    
+    if st.button("Logg ut", use_container_width=True):
         st.session_state.token = None
+        st.session_state.username = None
         st.rerun()
 
-tab1, tab2, tab3 = st.tabs(["🤖 AI-Assistent (RAG)", "📊 Daglig Konkurrentanalyse (CrewAI)", "📄 Dokumentanalyse (OCR)"])
+user_name = st.session_state.get("username", "Admin")
+st.markdown(f"<h1 style='text-align: left; margin-bottom: 30px;'>Velkommen tilbake, {user_name}! 👋</h1>", unsafe_allow_html=True)
+
+tab1, tab2, tab3 = st.tabs(["🤖 AI-Assistent (RAG)", "📊 Konkurrentanalyse (CrewAI)", "📄 Dokumentanalyse (OCR)"])
 
 with tab1:
     st.header("AI-Assistent")
@@ -87,7 +240,6 @@ with tab1:
                 try:
                     response = requests.post("http://127.0.0.1:8000/api/chat", json={"melding": bruker_input}, timeout=60)
                     response_data = response.json()
-                    
                     if "svar" in response_data:
                         st.write(response_data["svar"])
                         st.session_state.meldinger.append({"rolle": "assistant", "innhold": response_data["svar"]})
@@ -100,13 +252,12 @@ with tab1:
 
 with tab2:
     st.header("Konkurrentanalyse")
-    
     col1, col2 = st.columns([1, 1])
     
     with col1:
         st.subheader("Ny Rapport")
         st.write("Generer en profesjonell rapport om konkurrentene.")
-        if st.button("Generer Ny Rapport"):
+        if st.button("Generer Ny Rapport", use_container_width=True):
             with st.spinner("CrewAI jobber... Dette kan ta opptil 10 minutter på lokal maskin."):
                 try:
                     headers = {"Authorization": f"Bearer {st.session_state.token}"}
@@ -133,7 +284,7 @@ with tab2:
             st.subheader("Siste Rapport:")
             st.markdown(st.session_state.generert_rapport.replace("<br>", "\n"))
             
-            if st.button("🔊 Hør på den siste rapporten"):
+            if st.button("🔊 Hør på den siste rapporten", use_container_width=True):
                 with st.spinner("Genererer lyd..."):
                     try:
                         audio_response = requests.post(
@@ -150,7 +301,7 @@ with tab2:
         st.subheader("📚 Rapportarkiv")
         st.write("Tidligere genererte rapporter.")
         
-        if st.button("Oppdater Historikk"):
+        if st.button("Oppdater Historikk", use_container_width=True):
             try:
                 headers = {"Authorization": f"Bearer {st.session_state.token}"}
                 response = requests.get("http://127.0.0.1:8000/api/reports/history", headers=headers, timeout=10)
@@ -175,7 +326,7 @@ with tab3:
     if uploaded_file is not None:
         st.image(uploaded_file, caption="Opplastet bilde", use_container_width=True)
         
-        if st.button("Analyser Bilde"):
+        if st.button("Analyser Bilde", use_container_width=True):
             with st.spinner("AI analyserer bildet..."):
                 try:
                     headers = {"Authorization": f"Bearer {st.session_state.token}"}

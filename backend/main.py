@@ -113,9 +113,12 @@ def chat_with_ai(request: ChatRequest):
             return {"error": "Sikkerhetsvarsel: Meldingen din inneholder uautoriserte instruksjoner og ble blokkert."}
 
         llm = ChatGroq(temperature=0.1, model_name="openai/gpt-oss-20b", api_key=os.getenv("GROQ_API_KEY"))
+        
         template = """Du er en hjelpsom AI-assistent for Trygg Nett. 
-Svar på spørsmålet ved hjelp av følgende kontekst:
+Du skal svare på spørsmål om bedriften, alle tjenestene de tilbyr, og utvikleren av dette systemet.
+Bruk følgende kontekst for å svare:
 {context}
+
 Spørsmål: {question}
 """
         prompt = ChatPromptTemplate.from_template(template)
