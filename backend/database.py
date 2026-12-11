@@ -1,6 +1,9 @@
+import os
 from sqlalchemy import create_engine, Column, Integer, String, Text, DateTime
 from sqlalchemy.orm import declarative_base, sessionmaker
 from datetime import datetime
+
+os.makedirs("data", exist_ok=True)
 
 SQLALCHEMY_DATABASE_URL = "sqlite:///./data/trygg_nett.db"
 
