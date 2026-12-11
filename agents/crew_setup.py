@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from crewai import Agent, Task, Crew, Process, LLM
-from utils.scraper_tool import search_web, scrape_website
+from utils.scraper_tool import search_web
 
 load_dotenv()
 
@@ -15,11 +15,11 @@ def get_new_crew():
     researcher = Agent(
         role='Senior IT Markedsspesialist',
         goal='Finne de nyeste trendene og tjenestene til konkurrenter i Norge',
-        backstory='Du er en ekspert på å analysere IT-markedet i Norge. Du bruker både søkeverktøy og avansert skraping for å få informasjon.',
+        backstory='Du er en ekspert på å analysere IT-markedet i Norge. Du bruker søkeverktøy for å finne informasjon.',
         verbose=True,
         allow_delegation=False,
         llm=groq_llm,
-        tools=[search_web, scrape_website]
+        tools=[search_web]
     )
 
     writer = Agent(
@@ -32,7 +32,7 @@ def get_new_crew():
     )
 
     research_task = Task(
-        description='Undersøk de nyeste tjenestene og prisendringene til konkurrenter som Kopperud Nordic, Stella IT, og Smidig IT i Norge. Bruk Advanced Web Scraper på nettsidene deres: https://www.kopperudnordic.no, https://www.stella.no, og https://www.smidigit.no. Skriv resultatene på norsk.',
+        description='Undersøk de nyeste tjenestene og prisendringene til konkurrenter som Kopperud Nordic, Stella IT, og Smidig IT i Norge. Bruk søkeverktøyet for å finne informasjonen. Skriv resultatene på norsk.',
         expected_output='En detaljert oversikt over konkurrentenes nye tjenester og strategier, skrevet på norsk.',
         agent=researcher
     )

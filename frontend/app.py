@@ -61,23 +61,14 @@ custom_css = """
         color: #f8fafc !important;
     }
 
-    .stButton>button, div[data-testid="stForm"] button {
-        background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%) !important;
-        color: white !important;
-        border: none !important;
-        border-radius: 10px;
-        padding: 10px 24px;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMarkdownContainer"] span,
+    [data-testid="stMarkdownContainer"] h1,
+    [data-testid="stMarkdownContainer"] h2,
+    [data-testid="stMarkdownContainer"] h3 {
+        color: #f8fafc !important;
     }
-    
-    .stButton>button:hover, div[data-testid="stForm"] button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
-        color: white !important;
-    }
-    
+
     .stTabs [data-baseweb="tab-list"] {
         gap: 10px;
         background-color: transparent;
@@ -94,6 +85,23 @@ custom_css = """
     .stTabs [aria-selected="true"] {
         background-color: rgba(59, 130, 246, 0.2) !important;
         border: 1px solid #3b82f6 !important;
+    }
+
+    .stButton>button, div[data-testid="stForm"] button {
+        background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%) !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 10px;
+        padding: 10px 24px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    }
+    
+    .stButton>button:hover, div[data-testid="stForm"] button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+        color: white !important;
     }
     
     textarea, .stChatInput textarea {
@@ -122,7 +130,7 @@ custom_css = """
         color: #f8fafc !important;
     }
     
-    h1, h2, h3 {
+    .stTextInput label, .stTextArea label, .stFileUploader label {
         color: #f8fafc !important;
     }
 </style>
@@ -194,7 +202,7 @@ with tab1:
                     response_data = response.json()
                     if "svar" in response_data:
                         st.write(response_data["svar"])
-                        st.session_state.meldinger.append({"rolle": "assistant", "innhold": response_data["svar"]})
+                        st.session_state.meldinger.append({"role": "assistant", "innhold": response_data["svar"]})
                     elif "error" in response_data:
                         st.error(response_data["error"]) 
                     else:
