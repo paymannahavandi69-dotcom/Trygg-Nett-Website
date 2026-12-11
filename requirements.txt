@@ -20,3 +20,4 @@ langchain-chroma
 langchain-huggingface
 langchain-text-splitters
 edge-tts
+bcrypt==4.0.1
