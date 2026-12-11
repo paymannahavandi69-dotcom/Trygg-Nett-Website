@@ -56,7 +56,6 @@ custom_css = """
         color: #f8fafc !important;
     }
 
-    /* FIXED BUTTONS */
     .stButton>button, div[data-testid="stForm"] button {
         background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%) !important;
         color: white !important;
@@ -170,25 +169,45 @@ if st.session_state.token is None:
     with col2:
         st.markdown("<div class='login-container'>", unsafe_allow_html=True)
         st.markdown("<h1 style='text-align: center; font-size: 2.5rem; margin-bottom: 10px;'>🛡️ Trygg Nett</h1>", unsafe_allow_html=True)
-        st.markdown("<p style='text-align: center; color: #94a3b8; margin-bottom: 30px;'>Logg inn på AI-Assistenten</p>", unsafe_allow_html=True)
+        st.markdown("<p style='text-align: center; color: #94a3b8; margin-bottom: 30px;'>Logg inn eller opprett en konto</p>", unsafe_allow_html=True)
         
-        with st.form("login_form"):
-            username = st.text_input("Brukernavn", placeholder="Skriv inn brukernavn...")
-            password = st.text_input("Passord", type="password", placeholder="Skriv inn passord...")
-            submit_button = st.form_submit_button("Logg inn", use_container_width=True)
-            
-            if submit_button:
-                try:
-                    response = requests.post("http://127.0.0.1:8000/api/login", data={"username": username, "password": password}, timeout=10)
-                    if response.status_code == 200:
-                        st.session_state.token = response.json()["access_token"]
-                        st.session_state.username = username
-                        st.success("Innlogging vellykket!")
-                        st.rerun()
-                    else:
-                        st.error("Feil brukernavn eller passord.")
-                except Exception as e:
-                    st.error(f"Kunne ikke koble til serveren: {e}")
+        tab_login, tab_register = st.tabs(["Logg inn", "Registrer deg"])
+        
+        with tab_login:
+            with st.form("login_form"):
+                username = st.text_input("Brukernavn", placeholder="Skriv inn brukernavn...")
+                password = st.text_input("Passord", type="password", placeholder="Skriv inn passord...")
+                submit_button = st.form_submit_button("Logg inn", use_container_width=True)
+                
+                if submit_button:
+                    try:
+                        response = requests.post("http://127.0.0.1:8000/api/login", data={"username": username, "password": password}, timeout=10)
+                        if response.status_code == 200:
+                            st.session_state.token = response.json()["access_token"]
+                            st.session_state.username = username
+                            st.success("Innlogging vellykket!")
+                            st.rerun()
+                        else:
+                            st.error("Feil brukernavn eller passord.")
+                    except Exception as e:
+                        st.error(f"Kunne ikke koble til serveren: {e}")
+                        
+        with tab_register:
+            with st.form("register_form"):
+                new_username = st.text_input("Nytt brukernavn", placeholder="Velg et brukernavn...")
+                new_password = st.text_input("Nytt passord", type="password", placeholder="Velg et passord...")
+                register_button = st.form_submit_button("Opprett konto", use_container_width=True)
+                
+                if register_button:
+                    try:
+                        response = requests.post("http://127.0.0.1:8000/api/register", json={"username": new_username, "password": new_password}, timeout=10)
+                        if response.status_code == 200:
+                            st.success("Kontoen ble opprettet! Du kan nå logge inn.")
+                        else:
+                            st.error(f"Feil: {response.json().get('detail')}")
+                    except Exception as e:
+                        st.error(f"Kunne ikke koble til serveren: {e}")
+                        
         st.markdown("</div>", unsafe_allow_html=True)
     st.stop()
 
