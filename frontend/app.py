@@ -135,6 +135,27 @@ custom_css = """
     .stTextInput label, .stTextArea label, .stFileUploader label {
         color: #f8fafc !important;
     }
+
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        margin: 15px 0 !important;
+        background-color: #1e293b !important;
+    }
+    th {
+        background-color: #0f172a !important;
+        color: #60a5fa !important;
+        border: 1px solid #334155 !important;
+        padding: 12px !important;
+        text-align: left !important;
+        font-weight: bold !important;
+    }
+    td {
+        background-color: #1e293b !important;
+        color: #f8fafc !important;
+        border: 1px solid #334155 !important;
+        padding: 10px !important;
+    }
 </style>
 """
 st.markdown(custom_css, unsafe_allow_html=True)
