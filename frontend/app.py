@@ -46,26 +46,16 @@ custom_css = """
         margin-bottom: 10px;
     }
     
-    [data-testid="stSidebar"] [data-testid="stExpander"] summary,
-    [data-testid="stSidebar"] [data-testid="stExpander"] summary p,
-    [data-testid="stSidebar"] [data-testid="stExpander"] div[role="region"] p,
-    [data-testid="stSidebar"] [data-testid="stExpander"] div[role="region"] {
-        color: #f8fafc !important; 
-    }
-
     [data-testid="stSidebar"] h1, 
     [data-testid="stSidebar"] h2, 
     [data-testid="stSidebar"] h3, 
     [data-testid="stSidebar"] p,
-    [data-testid="stSidebar"] span {
+    [data-testid="stSidebar"] span,
+    [data-testid="stSidebar"] summary {
         color: #f8fafc !important;
     }
 
-    [data-testid="stMarkdownContainer"] p,
-    [data-testid="stMarkdownContainer"] span,
-    [data-testid="stMarkdownContainer"] h1,
-    [data-testid="stMarkdownContainer"] h2,
-    [data-testid="stMarkdownContainer"] h3 {
+    h1, h2, h3 {
         color: #f8fafc !important;
     }
 
@@ -117,21 +107,26 @@ custom_css = """
         border: 1px solid #334155 !important;
         border-radius: 15px !important;
     }
-    [data-testid="stChatMessage"] p {
-        color: #f8fafc !important;
-    }
     
     [data-testid="stAlert"] {
         background-color: #1e293b !important;
         border: 1px solid #334155 !important;
         color: #f8fafc !important;
     }
-    [data-testid="stAlert"] p {
-        color: #f8fafc !important;
-    }
     
     .stTextInput label, .stTextArea label, .stFileUploader label {
         color: #f8fafc !important;
+    }
+
+    .white-box {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 10px;
+    }
+    .white-box p, .white-box li, .white-box span, .white-box h1, .white-box h2, .white-box h3 {
+        color: #000000 !important;
     }
 </style>
 """
@@ -179,30 +174,31 @@ st.markdown("<h1 style='text-align: left; margin-bottom: 30px;'>Velkommen til Tr
 tab1, tab2, tab3 = st.tabs(["🤖 AI-Assistent (RAG)", "📊 Konkurrentanalyse (CrewAI)", "📄 Dokumentanalyse (OCR)"])
 
 with tab1:
-    st.header("AI-Assistent")
-    st.write("Spør meg om hva som helst om Trygg Nett og våre tjenester.")
+    st.markdown("<h2 style='color: #f8fafc !important;'>AI-Assistent</h2>", unsafe_allow_html=True)
+    st.markdown("<p style='color: #f8fafc !important;'>Spør meg om hva som helst om Trygg Nett og våre tjenester.</p>", unsafe_allow_html=True)
     
     if "meldinger" not in st.session_state:
         st.session_state.meldinger = []
 
     for melding in st.session_state.meldinger:
         with st.chat_message(melding["rolle"]):
-            st.write(melding["innhold"])
+            st.markdown(f"<div style='color: #f8fafc !important;'>{melding['innhold']}</div>", unsafe_allow_html=True)
 
     bruker_input = st.chat_input("Skriv din melding her...")
 
     if bruker_input:
         st.session_state.meldinger.append({"rolle": "user", "innhold": bruker_input})
         with st.chat_message("user"):
-            st.write(bruker_input)
+            st.markdown(f"<div style='color: #f8fafc !important;'>{bruker_input}</div>", unsafe_allow_html=True)
         with st.chat_message("assistant"):
             with st.spinner("Tenker..."):
                 try:
                     response = requests.post("http://127.0.0.1:8000/api/chat", json={"melding": bruker_input}, timeout=60)
                     response_data = response.json()
                     if "svar" in response_data:
-                        st.write(response_data["svar"])
-                        st.session_state.meldinger.append({"role": "assistant", "innhold": response_data["svar"]})
+                        svar = response_data["svar"]
+                        st.markdown(f"<div style='color: #f8fafc !important;'>{svar}</div>", unsafe_allow_html=True)
+                        st.session_state.meldinger.append({"rolle": "assistant", "innhold": svar})
                     elif "error" in response_data:
                         st.error(response_data["error"]) 
                     else:
@@ -211,12 +207,12 @@ with tab1:
                     st.error(f"Feil ved tilkobling: {e}")
 
 with tab2:
-    st.header("Konkurrentanalyse")
+    st.markdown("<h2 style='color: #f8fafc !important;'>Konkurrentanalyse</h2>", unsafe_allow_html=True)
     col1, col2 = st.columns([1, 1])
     
     with col1:
-        st.subheader("Ny Rapport")
-        st.write("Generer en profesjonell rapport om konkurrentene.")
+        st.markdown("<h3 style='color: #f8fafc !important;'>Ny Rapport</h3>", unsafe_allow_html=True)
+        st.markdown("<p style='color: #f8fafc !important;'>Generer en profesjonell rapport om konkurrentene.</p>", unsafe_allow_html=True)
         if st.button("Generer Ny Rapport", use_container_width=True):
             with st.spinner("CrewAI jobber... Dette kan ta noen minutter."):
                 try:
@@ -236,8 +232,9 @@ with tab2:
 
         if "generert_rapport" in st.session_state:
             st.markdown("---")
-            st.subheader("Siste Rapport:")
-            st.markdown(st.session_state.generert_rapport.replace("<br>", "\n"))
+            st.markdown("<h3 style='color: #f8fafc !important;'>Siste Rapport:</h3>", unsafe_allow_html=True)
+            rapport_tekst = st.session_state.generert_rapport.replace("<br>", "\n")
+            st.markdown(f"<div class='white-box'>{rapport_tekst}</div>", unsafe_allow_html=True)
             
             if st.button("🔊 Hør på den siste rapporten", use_container_width=True):
                 with st.spinner("Genererer lyd..."):
@@ -253,8 +250,8 @@ with tab2:
                         st.error(f"Feil: {e}")
 
     with col2:
-        st.subheader("📚 Rapportarkiv")
-        st.write("Tidligere genererte rapporter.")
+        st.markdown("<h3 style='color: #f8fafc !important;'>📚 Rapportarkiv</h3>", unsafe_allow_html=True)
+        st.markdown("<p style='color: #f8fafc !important;'>Tidligere genererte rapporter.</p>", unsafe_allow_html=True)
         
         if st.button("Oppdater Historikk", use_container_width=True):
             try:
@@ -269,11 +266,12 @@ with tab2:
         if "historikk" in st.session_state:
             for report in st.session_state.historikk:
                 with st.expander(f"Rapport ID: {report['id']} - {report['created_at']}"):
-                    st.markdown(report['content'].replace("<br>", "\n"))
+                    hist_tekst = report['content'].replace("<br>", "\n")
+                    st.markdown(f"<div class='white-box'>{hist_tekst}</div>", unsafe_allow_html=True)
 
 with tab3:
-    st.header("📄 Dokumentanalyse (OCR)")
-    st.write("Last opp et bilde av et dokument eller en faktura, så trekker AI-en ut teksten for deg.")
+    st.markdown("<h2 style='color: #f8fafc !important;'>📄 Dokumentanalyse (OCR)</h2>", unsafe_allow_html=True)
+    st.markdown("<p style='color: #f8fafc !important;'>Last opp et bilde av et dokument eller en faktura, så trekker AI-en ut teksten for deg.</p>", unsafe_allow_html=True)
     
     uploaded_file = st.file_uploader("Velg et bilde (JPG eller PNG)", type=["jpg", "jpeg", "png"])
     
