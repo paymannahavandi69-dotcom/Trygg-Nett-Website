@@ -93,8 +93,11 @@ custom_css = """
         box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
         color: white !important;
     }
-    
-    textarea, .stChatInput textarea {
+
+    textarea, 
+    .stChatInput textarea,
+    [data-testid="stTextArea"] textarea,
+    [data-baseweb="textarea"] {
         background-color: #1e293b !important;
         border: 1px solid #334155 !important;
         color: #f8fafc !important;
@@ -112,6 +115,10 @@ custom_css = """
     [data-testid="stChatMessageContent"] span,
     [data-testid="stChatMessageContent"] li {
         color: #f8fafc !important;
+    }
+    
+    [data-testid="stChatInput"] {
+        background-color: transparent !important;
     }
 
     [data-testid="stExpander"] {
