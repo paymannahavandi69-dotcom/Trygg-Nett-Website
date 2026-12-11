@@ -28,14 +28,14 @@ st.set_page_config(page_title="Trygg Nett AI Panel", page_icon="🛡️", layout
 custom_css = """
 <style>
     .stApp {
-        background: linear-gradient(135deg, #0b0f19 0%, #1a2332 100%);
+        background: linear-gradient(135deg, #0b0f19 0%, #1a2332 100%) !important;
     }
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     header {visibility: hidden;}
 
-    .stApp p, .stApp span, .stApp label, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
-        color: #f8fafc !important;
+    .stApp p, .stApp span, .stApp label, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp div {
+        color: #ffffff !important;
     }
 
     [data-testid="stSidebar"] {
@@ -49,32 +49,24 @@ custom_css = """
         border-radius: 10px !important;
         margin-bottom: 10px;
     }
-    
-    [data-testid="stSidebar"] h1, 
-    [data-testid="stSidebar"] h2, 
-    [data-testid="stSidebar"] h3, 
-    [data-testid="stSidebar"] p,
-    [data-testid="stSidebar"] span,
-    [data-testid="stSidebar"] summary {
-        color: #f8fafc !important;
-    }
 
     .stTabs [data-baseweb="tab-list"] {
         gap: 10px;
         background-color: transparent;
     }
     .stTabs [data-baseweb="tab"] {
-        background-color: rgba(255,255,255,0.05);
+        background-color: #1e293b !important;
         border-radius: 10px;
         padding: 10px 20px;
-        border: 1px solid rgba(255,255,255,0.1);
-    }
-    .stTabs [data-baseweb="tab"] p {
-        color: #f8fafc !important;
+        border: 1px solid #334155 !important;
     }
     .stTabs [aria-selected="true"] {
-        background-color: rgba(59, 130, 246, 0.2) !important;
+        background-color: #3b82f6 !important;
         border: 1px solid #3b82f6 !important;
+    }
+    .stTabs [aria-selected="true"] p {
+        color: #ffffff !important;
+        font-weight: bold !important;
     }
 
     .stButton>button, div[data-testid="stForm"] button {
@@ -84,24 +76,14 @@ custom_css = """
         border-radius: 10px;
         padding: 10px 24px;
         font-weight: 600;
-        transition: all 0.3s ease;
         box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
     }
-    
-    .stButton>button:hover, div[data-testid="stForm"] button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
-        color: white !important;
-    }
 
-    textarea, 
-    .stChatInput textarea,
-    [data-testid="stTextArea"] textarea,
-    [data-baseweb="textarea"] {
+    textarea, .stChatInput textarea {
         background-color: #1e293b !important;
         border: 1px solid #334155 !important;
-        color: #f8fafc !important;
-        -webkit-text-fill-color: #f8fafc !important;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
         border-radius: 10px !important;
     }
 
@@ -111,36 +93,30 @@ custom_css = """
         border-radius: 15px !important;
     }
     
-    [data-testid="stChatMessageContent"] p,
-    [data-testid="stChatMessageContent"] span,
-    [data-testid="stChatMessageContent"] li {
-        color: #f8fafc !important;
-    }
-    
-    [data-testid="stChatInput"] {
-        background-color: transparent !important;
+    [data-testid="stChatMessageContent"] * {
+        color: #ffffff !important;
     }
 
-    [data-testid="stExpander"] {
+    [data-testid="stFileUploaderDropzone"] {
         background-color: #1e293b !important;
+        border: 2px dashed #3b82f6 !important;
+    }
+    [data-testid="stFileUploaderDropzone"] * {
+        color: #ffffff !important;
+    }
+
+    .stTextArea textarea {
+        background-color: #1e293b !important;
+        color: #ffffff !important;
         border: 1px solid #334155 !important;
-        border-radius: 10px !important;
     }
-    [data-testid="stExpander"] p, 
-    [data-testid="stExpander"] span {
-        color: #f8fafc !important;
-    }
-    
+
     [data-testid="stAlert"] {
         background-color: #1e293b !important;
         border: 1px solid #334155 !important;
     }
-    [data-testid="stAlert"] p {
-        color: #f8fafc !important;
-    }
-    
-    .stTextInput label, .stTextArea label, .stFileUploader label {
-        color: #f8fafc !important;
+    [data-testid="stAlert"] * {
+        color: #ffffff !important;
     }
 
     table {
@@ -154,12 +130,11 @@ custom_css = """
         color: #60a5fa !important;
         border: 1px solid #334155 !important;
         padding: 12px !important;
-        text-align: left !important;
         font-weight: bold !important;
     }
     td {
         background-color: #1e293b !important;
-        color: #f8fafc !important;
+        color: #ffffff !important;
         border: 1px solid #334155 !important;
         padding: 10px !important;
     }
