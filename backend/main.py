@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, status, File, UploadFile
+from fastapi import FastAPI, HTTPException, status, File, UploadFile, Depends
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from langchain_groq import ChatGroq

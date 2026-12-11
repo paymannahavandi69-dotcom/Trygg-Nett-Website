@@ -29,31 +29,15 @@ custom_css = """
 <style>
     .stApp {
         background: linear-gradient(135deg, #0b0f19 0%, #1a2332 100%);
-        color: #e2e8f0;
-        font-family: 'Inter', sans-serif;
     }
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     header {visibility: hidden;}
-    
-    p, span, label, div {
-        color: #e2e8f0 !important;
-    }
-    h1, h2, h3, h4 {
-        color: #f8fafc !important;
-        font-weight: 700 !important;
-    }
 
     [data-testid="stSidebar"] {
         background-color: rgba(15, 23, 42, 0.8) !important;
         backdrop-filter: blur(15px);
         border-right: 1px solid rgba(255,255,255,0.05);
-    }
-    [data-testid="stSidebar"] * {
-        color: #cbd5e1 !important;
-    }
-    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3, [data-testid="stSidebar"] strong {
-        color: #f8fafc !important;
     }
 
     .stButton>button, div[data-testid="stForm"] button {
@@ -72,16 +56,6 @@ custom_css = """
         color: white !important;
     }
     
-    [data-testid="stAlert"] {
-        background-color: rgba(30, 41, 59, 0.9) !important;
-        border: 1px solid rgba(255,255,255,0.2) !important;
-        color: #f8fafc !important;
-    }
-    [data-testid="stAlert"] p {
-        color: #f8fafc !important;
-        font-weight: 500;
-    }
-    
     .stTabs [data-baseweb="tab-list"] {
         gap: 10px;
         background-color: transparent;
@@ -92,33 +66,10 @@ custom_css = """
         padding: 10px 20px;
         border: 1px solid rgba(255,255,255,0.05);
     }
-    .stTabs [data-baseweb="tab"] p {
-        color: #a0aec0 !important;
-    }
     .stTabs [aria-selected="true"] {
         background-color: rgba(59, 130, 246, 0.15) !important;
         border: 1px solid rgba(59, 130, 246, 0.4) !important;
         box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
-    }
-    .stTabs [aria-selected="true"] p {
-        color: #60a5fa !important;
-        font-weight: 600;
-    }
-    
-    input, textarea {
-        background-color: #1e293b !important;
-        border: 1px solid #334155 !important;
-        color: #f8fafc !important;
-        -webkit-text-fill-color: #f8fafc !important;
-        border-radius: 10px !important;
-    }
-    input:-webkit-autofill,
-    input:-webkit-autofill:hover, 
-    input:-webkit-autofill:focus, 
-    input:-webkit-autofill:active {
-        -webkit-box-shadow: 0 0 0 30px #1e293b inset !important;
-        -webkit-text-fill-color: #f8fafc !important;
-        transition: background-color 5000s ease-in-out 0s;
     }
     
     [data-testid="stExpander"] {
@@ -127,26 +78,13 @@ custom_css = """
         border-radius: 10px !important;
         margin-bottom: 10px;
     }
-    [data-testid="stExpander"] summary {
-        font-weight: 600;
-    }
-    [data-testid="stExpander"] div[role="region"] {
-        padding-top: 10px;
-    }
-    
-    [data-testid="stChatMessage"] {
-        background-color: rgba(30, 41, 59, 0.5) !important;
-        border: 1px solid rgba(255,255,255,0.05) !important;
-        border-radius: 15px !important;
-    }
 </style>
 """
 st.markdown(custom_css, unsafe_allow_html=True)
 
-# --- Main App (Direct Access, No Login) ---
 with st.sidebar:
-    st.markdown("<h2 style='text-align: center; color: #f8fafc;'>Trygg Nett AI</h2>", unsafe_allow_html=True)
-    st.markdown("<p style='text-align: center; color: #94a3b8; font-size: 0.9rem;'>Advanced AI System</p>", unsafe_allow_html=True)
+    st.markdown("<h2 style='text-align: center;'>Trygg Nett AI</h2>", unsafe_allow_html=True)
+    st.markdown("<p style='text-align: center; font-size: 0.9rem;'>Advanced AI System</p>", unsafe_allow_html=True)
     st.markdown("---")
     
     st.markdown("### 🏢 Om Trygg Nett")
@@ -154,32 +92,31 @@ with st.sidebar:
     
     with st.expander("💻 IT-support"):
         st.image("https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=300&q=80", use_container_width=True)
-        st.write("Rask og løsningsorientert hjelp når teknologien stopper opp. Vi tilbyr både fjernhjelp og besøk på stedet for å sikre at din bedrift ikke mister verdifull tid.")
+        st.write("Rask og løsningsorientert hjelp når teknologien stopper opp.")
         
     with st.expander("🌐 Nettverk og server"):
         st.image("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=300&q=80", use_container_width=True)
-        st.write("Stabile nettverk, sterkt Wi-Fi og solid serverdrift. Vi tar ansvar for hele eller deler av IT-driften, slik at du kan fokusere på din kjernevirksomhet.")
+        st.write("Stabile nettverk, sterkt Wi-Fi og solid serverdrift.")
         
     with st.expander("📹 Kameraovervåking"):
         st.image("https://images.unsplash.com/photo-1557862921-37829c790f19?auto=format&fit=crop&w=300&q=80", use_container_width=True)
-        st.write("Trygghet for lokaler, ansatte og verdier. Vi installerer og konfigurerer sikre og pålitelige overvåkingssystemer tilpasset din bedrifts behov.")
+        st.write("Trygghet for lokaler, ansatte og verdier.")
         
     with st.expander("📊 Møteromssystemer"):
         st.image("https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=300&q=80", use_container_width=True)
-        st.write("Møterom der alt bare virker – fra første klikk. Vi setter opp og konfigurerer lyd, bilde og skjermdeling slik at møtene blir effektive og problemfrie.")
+        st.write("Møterom der alt bare virker – fra første klikk.")
         
     with st.expander("🛡️ IT-sikkerhet og personvern"):
         st.image("https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=300&q=80", use_container_width=True)
-        st.write("Beskyttelse mot svindel, datatap og cyberangrep. Vi hjelper deg med å sikre dataene dine og oppfylle kravene til personvern (GDPR).")
+        st.write("Beskyttelse mot svindel, datatap og cyberangrep.")
         
     with st.expander("💻 Nettsider og programvare"):
         st.image("https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=300&q=80", use_container_width=True)
-        st.write("Profesjonelle nettsider og skreddersydd programvare. Vi utvikler løsninger som er enkle å bruke og som løser dine spesifikke forretningsbehov.")
+        st.write("Profesjonelle nettsider og skreddersydd programvare.")
     
     st.markdown("---")
     st.markdown("### 👨‍💻 Utvikler:")
     st.markdown("**Payman Nahavandi**")
-    st.markdown("Python | AI | Backend")
     st.markdown("[GitHub Profil](https://github.com/paymannahavandi69-dotcom)")
 
 st.markdown("<h1 style='text-align: left; margin-bottom: 30px;'>Velkommen til Trygg Nett AI! 👋</h1>", unsafe_allow_html=True)
@@ -226,7 +163,7 @@ with tab2:
         st.subheader("Ny Rapport")
         st.write("Generer en profesjonell rapport om konkurrentene.")
         if st.button("Generer Ny Rapport", use_container_width=True):
-            with st.spinner("CrewAI jobber... Dette kan ta opptil 10 minutter på lokal maskin."):
+            with st.spinner("CrewAI jobber... Dette kan ta noen minutter."):
                 try:
                     response = requests.post("http://127.0.0.1:8000/api/generate-report", timeout=600)
                     
@@ -238,7 +175,7 @@ with tab2:
                         else:
                             st.error(f"Feil fra backend: {data.get('error')}")
                 except requests.exceptions.Timeout:
-                    st.error("Forespørselen tok for lang tid (over 10 minutter).")
+                    st.error("Forespørselen tok for lang tid.")
                 except Exception as e:
                     st.error(f"Feil ved tilkobling: {e}")
 
@@ -292,7 +229,6 @@ with tab3:
             with st.spinner("AI analyserer bildet..."):
                 try:
                     files = {"file": (uploaded_file.name, uploaded_file.getvalue(), uploaded_file.type)}
-                    
                     response = requests.post("http://127.0.0.1:8000/api/ocr", files=files, timeout=60)
                     
                     if response.status_code == 200:
