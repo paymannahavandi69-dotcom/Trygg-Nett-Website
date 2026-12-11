@@ -56,20 +56,32 @@ custom_css = """
         color: #f8fafc !important;
     }
 
-    .stButton>button {
-        background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+    /* FIXED BUTTONS */
+    .stButton>button, div[data-testid="stForm"] button {
+        background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%) !important;
         color: white !important;
-        border: none;
+        border: none !important;
         border-radius: 10px;
         padding: 10px 24px;
         font-weight: 600;
         transition: all 0.3s ease;
         box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
     }
-    .stButton>button:hover {
+    .stButton>button:hover, div[data-testid="stForm"] button:hover {
         transform: translateY(-2px);
         box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
         color: white !important;
+    }
+    
+    /* FIXED ALERTS (Success/Error Messages) */
+    [data-testid="stAlert"] {
+        background-color: rgba(30, 41, 59, 0.9) !important;
+        border: 1px solid rgba(255,255,255,0.2) !important;
+        color: #f8fafc !important;
+    }
+    [data-testid="stAlert"] p {
+        color: #f8fafc !important;
+        font-weight: 500;
     }
     
     .stTabs [data-baseweb="tab-list"] {

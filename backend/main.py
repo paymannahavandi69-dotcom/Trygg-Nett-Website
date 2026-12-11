@@ -34,6 +34,20 @@ def get_db():
     finally:
         db.close()
 
+def create_default_user():
+    db = SessionLocal()
+    try:
+        user = db.query(User).filter(User.username == "admin").first()
+        if not user:
+            hashed_pw = get_password_hash("1234")
+            new_user = User(username="admin", hashed_password=hashed_pw)
+            db.add(new_user)
+            db.commit()
+    finally:
+        db.close()
+
+create_default_user()
+
 def setup_rag():
     loader = TextLoader("data/trygg_nett_info.txt", encoding="utf-8")
     docs = loader.load()

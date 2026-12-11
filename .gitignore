@@ -3,6 +3,5 @@ __pycache__/
 *.pyc
 .env
 uploads/
-data/
 *.db
 .DS_Store
