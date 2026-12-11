@@ -35,9 +35,30 @@ custom_css = """
     header {visibility: hidden;}
 
     [data-testid="stSidebar"] {
-        background-color: rgba(15, 23, 42, 0.8) !important;
-        backdrop-filter: blur(15px);
-        border-right: 1px solid rgba(255,255,255,0.05);
+        background-color: #0f172a !important;
+        border-right: 1px solid rgba(255,255,255,0.1);
+    }
+
+    [data-testid="stSidebar"] [data-testid="stExpander"] {
+        background-color: #1e293b !important;
+        border: 1px solid #334155 !important;
+        border-radius: 10px !important;
+        margin-bottom: 10px;
+    }
+    
+    [data-testid="stSidebar"] [data-testid="stExpander"] summary,
+    [data-testid="stSidebar"] [data-testid="stExpander"] summary p,
+    [data-testid="stSidebar"] [data-testid="stExpander"] div[role="region"] p,
+    [data-testid="stSidebar"] [data-testid="stExpander"] div[role="region"] {
+        color: #f8fafc !important; 
+    }
+
+    [data-testid="stSidebar"] h1, 
+    [data-testid="stSidebar"] h2, 
+    [data-testid="stSidebar"] h3, 
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] span {
+        color: #f8fafc !important;
     }
 
     .stButton>button, div[data-testid="stForm"] button {
@@ -50,6 +71,7 @@ custom_css = """
         transition: all 0.3s ease;
         box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
     }
+    
     .stButton>button:hover, div[data-testid="stForm"] button:hover {
         transform: translateY(-2px);
         box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
@@ -61,22 +83,47 @@ custom_css = """
         background-color: transparent;
     }
     .stTabs [data-baseweb="tab"] {
-        background-color: rgba(255,255,255,0.03);
+        background-color: rgba(255,255,255,0.05);
         border-radius: 10px;
         padding: 10px 20px;
-        border: 1px solid rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+    .stTabs [data-baseweb="tab"] p {
+        color: #f8fafc !important;
     }
     .stTabs [aria-selected="true"] {
-        background-color: rgba(59, 130, 246, 0.15) !important;
-        border: 1px solid rgba(59, 130, 246, 0.4) !important;
-        box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+        background-color: rgba(59, 130, 246, 0.2) !important;
+        border: 1px solid #3b82f6 !important;
     }
     
-    [data-testid="stExpander"] {
-        background-color: rgba(30, 41, 59, 0.6) !important;
-        border: 1px solid rgba(255,255,255,0.1) !important;
+    textarea, .stChatInput textarea {
+        background-color: #1e293b !important;
+        border: 1px solid #334155 !important;
+        color: #f8fafc !important;
+        -webkit-text-fill-color: #f8fafc !important;
         border-radius: 10px !important;
-        margin-bottom: 10px;
+    }
+
+    [data-testid="stChatMessage"] {
+        background-color: #1e293b !important;
+        border: 1px solid #334155 !important;
+        border-radius: 15px !important;
+    }
+    [data-testid="stChatMessage"] p {
+        color: #f8fafc !important;
+    }
+    
+    [data-testid="stAlert"] {
+        background-color: #1e293b !important;
+        border: 1px solid #334155 !important;
+        color: #f8fafc !important;
+    }
+    [data-testid="stAlert"] p {
+        color: #f8fafc !important;
+    }
+    
+    h1, h2, h3 {
+        color: #f8fafc !important;
     }
 </style>
 """
