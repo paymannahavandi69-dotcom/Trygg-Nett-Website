@@ -1,0 +1,12 @@
+Trygg Nett er et IT-selskap basert i Lørenskog, som betjener Oslo, Akershus og hele Norge.
+Vi tilbyr følgende tjenester:
+1. IT-support: Rask og løsningsorientert hjelp når teknologien stopper opp.
+2. Nettverk og server: Stabile nettverk, sterkt Wi-Fi og solid serverdrift.
+3. Møteromssystemer: Møterom der alt bare virker – fra første klikk.
+4. Kameraovervåking (CCTV): Trygghet for lokaler, ansatte og verdier.
+5. Nettsider og programvare: Profesjonelle nettsider og skreddersydd programvare.
+6. IT-sikkerhet og personvern: Beskyttelse mot svindel, datatap og cyberangrep.
+
+Utvikleren bak dette AI-systemet er Payman Nahavandi.
+Payman er en ekspert på Python, FastAPI, Streamlit, LangChain, CrewAI, RAG-systemer, web-skraping og automatisering.
+Dette systemet er et levende bevis på hans ferdigheter.
