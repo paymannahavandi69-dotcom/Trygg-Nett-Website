@@ -34,11 +34,20 @@ custom_css = """
     footer {visibility: hidden;}
 
     [data-testid="collapsedControl"] {
+        display: block !important;
+        visibility: visible !important;
+        z-index: 9999999 !important;
         color: #ffffff !important;
         background-color: #1e293b !important;
-        border-radius: 10px !important;
-        padding: 10px !important;
+        border-radius: 50% !important;
+        padding: 8px !important;
         top: 15px !important;
+        left: 15px !important;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
+        border: 1px solid #334155 !important;
+    }
+    [data-testid="collapsedControl"] svg {
+        fill: #ffffff !important;
     }
 
     .stApp p, .stApp span, .stApp label, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
@@ -65,16 +74,6 @@ custom_css = """
         font-size: 14px; color: #3b82f6 !important; font-weight: 600;
         background: rgba(59, 130, 246, 0.1); padding: 8px 15px;
         border-radius: 20px; border: 1px solid rgba(59, 130, 246, 0.3);
-    }
-
-    .nav-toolbar {
-        display: flex;
-        gap: 10px;
-        margin-bottom: 20px;
-        background: rgba(30, 41, 59, 0.5);
-        padding: 10px;
-        border-radius: 10px;
-        border: 1px solid #334155;
     }
 
     .custom-footer {
@@ -160,7 +159,6 @@ custom_css = """
         .header-title { font-size: 18px; }
         .header-right { font-size: 12px; padding: 5px 10px; }
         .stTabs [data-baseweb="tab"] { padding: 8px 12px; font-size: 14px; }
-        .nav-toolbar { flex-direction: column; }
         .stMarkdown table { display: block; overflow-x: auto; white-space: nowrap; }
     }
 </style>
