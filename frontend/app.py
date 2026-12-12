@@ -131,13 +131,31 @@ custom_css = """
     [data-testid="stExpander"] div[role="region"] { background-color: #1e293b !important; }
     [data-testid="stExpander"] div[role="region"] * { color: #ffffff !important; }
 
-    .stTabs [data-baseweb="tab-list"] { gap: 10px; background-color: transparent; flex-wrap: wrap; }
-    .stTabs [data-baseweb="tab"] {
-        background-color: #1e293b !important; border-radius: 10px;
-        padding: 10px 20px; border: 1px solid #334155 !important;
+    div[data-testid="stRadio"] > label {
+        display: none !important;
     }
-    .stTabs [aria-selected="true"] { background-color: #3b82f6 !important; border: 1px solid #3b82f6 !important; }
-    .stTabs [aria-selected="true"] * { color: #ffffff !important; font-weight: bold !important; }
+    div[data-testid="stRadio"] > div {
+        gap: 10px !important;
+        flex-direction: row !important;
+    }
+    
+    div[data-testid="stRadio"] label {
+        background-color: #1e293b !important;
+        padding: 10px 20px !important;
+        border-radius: 10px !important;
+        border: 1px solid #334155 !important;
+        cursor: pointer !important;
+        transition: all 0.3s !important;
+    }
+    
+    div[data-testid="stRadio"] label:hover {
+        background-color: #334155 !important;
+    }
+    
+    div[data-testid="stRadio"] label[data-checked="true"] {
+        background-color: #3b82f6 !important;
+        border-color: #3b82f6 !important;
+    }
 
     textarea, .stChatInput textarea {
         background-color: #1e293b !important; border: 1px solid #334155 !important;
@@ -183,30 +201,23 @@ custom_css = """
             margin-top: 45px !important; 
         }
         
-        .header-title { font-size: 18px !important; }
+        .header-title { font-size: 16px !important; }
         .header-right { font-size: 12px !important; padding: 5px 10px !important; width: 100% !important; text-align: center !important; }
         
-        .stApp h1 { font-size: 1.5rem !important; }
+        .stApp h1 { font-size: 1.4rem !important; }
         .stApp h2 { font-size: 1.2rem !important; }
         .stApp h3 { font-size: 1rem !important; }
-        .stApp p, .stApp span, .stApp li { font-size: 14px !important; line-height: 1.4 !important; }
+        .stApp p, .stApp span, .stApp li { font-size: 13px !important; line-height: 1.4 !important; }
         
-        [data-testid="column"] { 
+        div[data-testid="column"] { 
             min-width: 100% !important; 
             width: 100% !important; 
             flex: 1 1 100% !important; 
             margin-bottom: 10px !important;
         }
         
-        .stTabs [data-baseweb="tab-list"] { 
-            flex-wrap: nowrap !important; 
-            overflow-x: auto !important; 
-            padding-bottom: 10px !important;
-        }
-        .stTabs [data-baseweb="tab"] { 
-            padding: 8px 12px !important; 
-            white-space: nowrap !important; 
-            font-size: 14px !important; 
+        div[data-testid="stRadio"] > div {
+            flex-direction: column !important;
         }
         
         .stButton>button { padding: 10px 16px !important; font-size: 14px !important; }
@@ -216,8 +227,8 @@ custom_css = """
         [data-testid="stChatMessage"] { padding: 10px !important; }
         
         .block-container {
-            padding-left: 1rem !important;
-            padding-right: 1rem !important;
+            padding-left: 0.5rem !important;
+            padding-right: 0.5rem !important;
             padding-top: 1rem !important;
         }
     }
@@ -285,9 +296,10 @@ with st.sidebar:
     st.markdown("Freelance AI & Backend Engineer")
     st.markdown("[GitHub Profil](https://github.com/paymannahavandi69-dotcom)")
 
-tab1, tab2, tab3 = st.tabs(["🤖 AI-Assistent (RAG)", "📊 Konkurrentanalyse (CrewAI)", "📄 Dokumentanalyse (OCR)"])
+menu = ["🤖 AI-Assistent (RAG)", "📊 Konkurrentanalyse (CrewAI)", "📄 Dokumentanalyse (OCR)"]
+choice = st.radio("Velg verktøy:", menu, index=0)
 
-with tab1:
+if choice == "🤖 AI-Assistent (RAG)":
     col_title, col_clear = st.columns([4, 1])
     with col_title:
         st.header("AI-Assistent")
@@ -364,10 +376,10 @@ with tab1:
                 except Exception as e:
                     st.error(f"Feil ved tilkobling: {e}")
 
-with tab2:
+elif choice == "📊 Konkurrentanalyse (CrewAI)":
     st.header("Konkurrentanalyse")
     
-    col_btn1, col_btn2 = st.columns([1, 1])
+    col_btn1, col_btn2 = st.columns(2)
     with col_btn1:
         if st.button("📊 Generer Ny Rapport"):
             with st.spinner("CrewAI jobber... Dette kan ta noen minutter."):
@@ -420,7 +432,7 @@ with tab2:
             with st.expander(f"Rapport ID: {report['id']} - {report['created_at']}"):
                 st.markdown(report['content'].replace("<br>", "\n"))
 
-with tab3:
+elif choice == "📄 Dokumentanalyse (OCR)":
     st.header("📄 Dokumentanalyse (OCR)")
     st.write("Last opp et bilde av et dokument eller en faktura, så trekker AI-en ut teksten for deg.")
     
