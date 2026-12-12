@@ -41,26 +41,31 @@ custom_css = """
         background-color: transparent !important;
     }
 
-    [data-testid="stToolbar"] button, 
-    header button,
-    .stDeployButton {
+    header button, [data-testid="stToolbar"] button, .stDeployButton {
         background-color: #1e293b !important;
         color: #ffffff !important;
         border: 1px solid #475569 !important;
         border-radius: 8px !important;
+        transition: all 0.3s !important;
     }
-    
-    [data-testid="stToolbar"] button *, 
-    header button *,
-    .stDeployButton * {
+
+    header button:hover, [data-testid="stToolbar"] button:hover, .stDeployButton:hover {
+        background-color: #3b82f6 !important;
+        border-color: #3b82f6 !important;
+    }
+
+    header button *, [data-testid="stToolbar"] button *, .stDeployButton * {
         color: #ffffff !important;
         fill: #ffffff !important;
     }
 
-    [data-testid="stToolbar"] button:hover, 
-    header button:hover {
-        background-color: #3b82f6 !important;
-        border-color: #3b82f6 !important;
+    header button svg, [data-testid="stToolbar"] button svg, .stDeployButton svg {
+        fill: #ffffff !important;
+        color: #ffffff !important;
+    }
+
+    header button p, [data-testid="stToolbar"] button p {
+        color: #ffffff !important;
     }
     
     #MainMenu {visibility: hidden;}
