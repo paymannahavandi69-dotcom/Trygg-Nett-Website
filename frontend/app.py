@@ -134,11 +134,13 @@ custom_css = """
         border: 1px solid #334155 !important;
     }
 
-    [data-testid="stAlert"] {
+    /* ULTIMATE FIX FOR ALERTS */
+    [data-testid="stAlert"], [data-testid="stException"], div[role="alert"], div[data-baseweb="toast"] {
         background-color: #1e293b !important;
         border: 1px solid #334155 !important;
+        border-radius: 10px !important;
     }
-    [data-testid="stAlert"] * {
+    [data-testid="stAlert"] *, [data-testid="stException"] *, div[role="alert"] *, div[data-baseweb="toast"] * {
         color: #ffffff !important;
     }
 
@@ -285,7 +287,7 @@ with tab1:
                     if "svar" in response_data:
                         svar = response_data["svar"]
                         st.markdown(svar)
-                        st.session_state.meldinger.append({"rolle": "assistant", "innhold": svar})
+                        st.session_state.meldinger.append({"role": "assistant", "innhold": svar})
                     elif "error" in response_data:
                         st.error(response_data["error"]) 
                     else:

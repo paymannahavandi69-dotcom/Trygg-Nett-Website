@@ -136,9 +136,6 @@ async def transcribe_audio(file: UploadFile = File(...)):
         client = Groq(api_key=os.getenv("GROQ_API_KEY"))
         audio_content = await file.read()
         
-        if len(audio_content) == 0:
-            return {"error": "Filen er tom (Empty file)"}
-
         transcription = client.audio.transcriptions.create(
             file=(file.filename, audio_content),
             model="whisper-large-v3",
@@ -147,4 +144,4 @@ async def transcribe_audio(file: UploadFile = File(...)):
         
         return {"text": transcription}
     except Exception as e:
-        return {"error": f"Groq Error: {str(e)}"}
+        return {"error": str(e)}
