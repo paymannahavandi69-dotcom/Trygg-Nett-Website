@@ -23,7 +23,7 @@ def start_backend():
 
 start_backend()
 
-st.set_page_config(page_title="Trygg Nett AI", page_icon="🛡️", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="Trygg Nett AI", page_icon="🛡️", layout="wide", initial_sidebar_state="auto")
 
 custom_css = """
 <style>
@@ -52,15 +52,9 @@ custom_css = """
         box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
         border: 1px solid #475569 !important;
     }
-    [data-testid="collapsedControl"]:hover {
-        background-color: #3b82f6 !important;
-        border-color: #3b82f6 !important;
-    }
     [data-testid="collapsedControl"] svg {
         fill: #ffffff !important;
         color: #ffffff !important;
-        width: 20px !important;
-        height: 20px !important;
     }
 
     [data-testid="stSidebarCollapseButton"] {
@@ -69,12 +63,8 @@ custom_css = """
         border: 1px solid #475569 !important;
         margin-top: 10px !important;
     }
-    [data-testid="stSidebarCollapseButton"]:hover {
-        background-color: #3b82f6 !important;
-    }
     [data-testid="stSidebarCollapseButton"] svg {
         fill: #ffffff !important;
-        color: #ffffff !important;
     }
 
     .stButton>button, div[data-testid="stForm"] button {
@@ -86,14 +76,6 @@ custom_css = """
         font-weight: 600; 
         box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
         width: 100%;
-    }
-    
-    .stButton>button[kind="secondary"] {
-        background: #1e293b !important;
-        border: 1px solid #475569 !important;
-    }
-    .stButton>button[kind="secondary"]:hover {
-        background: #334155 !important;
     }
 
     .stApp p, .stApp span, .stApp label, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
@@ -193,71 +175,51 @@ custom_css = """
     audio { width: 100% !important; background-color: #1e293b !important; border-radius: 10px !important; }
 
     @media (max-width: 768px) {
-        [data-testid="stSidebar"] {
-            width: 250px !important;
-            min-width: 250px !important;
-            max-width: 250px !important;
-            position: fixed !important;
-            left: 0 !important;
-            top: 0 !important;
-            bottom: 0 !important;
-            z-index: 99999 !important;
-            overflow-y: auto !important;
-        }
-
-        .block-container {
-            margin-left: 250px !important;
-            width: calc(100vw - 250px) !important;
-            padding-left: 10px !important;
-            padding-right: 10px !important;
-            padding-top: 10px !important;
-        }
-        
-        [data-testid="stSidebar"][aria-expanded="false"] ~ section .block-container {
-             margin-left: 0 !important;
-             width: 100vw !important;
-        }
-
         .custom-header { 
             flex-direction: column !important; 
             text-align: center !important; 
             gap: 10px !important; 
-            padding: 10px !important; 
+            padding: 15px 10px !important; 
             margin-top: 45px !important; 
         }
         
-        .header-title { font-size: 16px !important; }
-        .header-right { font-size: 12px !important; padding: 5px 10px !important; }
+        .header-title { font-size: 18px !important; }
+        .header-right { font-size: 12px !important; padding: 5px 10px !important; width: 100% !important; text-align: center !important; }
         
         .stApp h1 { font-size: 1.5rem !important; }
         .stApp h2 { font-size: 1.2rem !important; }
         .stApp h3 { font-size: 1rem !important; }
-        .stApp p, .stApp span, .stApp li { font-size: 12px !important; line-height: 1.3 !important; }
+        .stApp p, .stApp span, .stApp li { font-size: 14px !important; line-height: 1.4 !important; }
+        
+        [data-testid="column"] { 
+            min-width: 100% !important; 
+            width: 100% !important; 
+            flex: 1 1 100% !important; 
+            margin-bottom: 10px !important;
+        }
         
         .stTabs [data-baseweb="tab-list"] { 
             flex-wrap: nowrap !important; 
             overflow-x: auto !important; 
-            display: flex !important;
-            gap: 5px !important;
-            width: 100% !important;
-            padding-bottom: 5px !important;
+            padding-bottom: 10px !important;
         }
         .stTabs [data-baseweb="tab"] { 
-            padding: 8px 10px !important; 
+            padding: 8px 12px !important; 
             white-space: nowrap !important; 
-            font-size: 12px !important; 
+            font-size: 14px !important; 
         }
         
-        .stButton>button { padding: 8px 10px !important; font-size: 12px !important; }
+        .stButton>button { padding: 10px 16px !important; font-size: 14px !important; }
         
-        [data-testid="column"] {
-            flex: 1 1 calc(50% - 10px) !important;
-            min-width: unset !important;
-        }
-
         .stMarkdown table { display: block !important; overflow-x: auto !important; white-space: nowrap !important; }
         
         [data-testid="stChatMessage"] { padding: 10px !important; }
+        
+        .block-container {
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
+            padding-top: 1rem !important;
+        }
     }
 </style>
 """
@@ -276,7 +238,7 @@ header_html = """
 """
 st.markdown(header_html, unsafe_allow_html=True)
 
-col_nav1, col_nav2, col_nav3 = st.columns([1, 1, 4])
+col_nav1, col_nav2 = st.columns(2)
 with col_nav1:
     if st.button("🔄 Refresh", use_container_width=True):
         st.rerun()
