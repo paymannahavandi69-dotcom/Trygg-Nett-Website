@@ -193,11 +193,43 @@ custom_css = """
     audio { width: 100% !important; background-color: #1e293b !important; border-radius: 10px !important; }
 
     @media (max-width: 768px) {
-        .custom-header { flex-direction: column; text-align: center; gap: 10px; padding: 15px 10px; }
-        .header-title { font-size: 18px; }
-        .header-right { font-size: 12px; padding: 5px 10px; }
-        .stTabs [data-baseweb="tab"] { padding: 8px 12px; font-size: 14px; }
-        .stMarkdown table { display: block; overflow-x: auto; white-space: nowrap; }
+        .block-container {
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
+            padding-top: 1rem !important;
+        }
+        
+        [data-testid="stSidebar"] {
+            width: 85vw !important;
+            min-width: unset !important;
+            max-width: unset !important;
+        }
+
+        .custom-header { flex-direction: column; text-align: center; gap: 10px; padding: 15px 10px; margin-top: 40px; }
+        .header-title { font-size: 18px !important; }
+        .header-right { font-size: 12px !important; padding: 5px 10px !important; }
+        
+        .stApp h1 { font-size: 1.8rem !important; }
+        .stApp h2 { font-size: 1.5rem !important; }
+        .stApp h3 { font-size: 1.2rem !important; }
+        .stApp p, .stApp span, .stApp li { font-size: 14px !important; line-height: 1.4 !important; }
+        
+        .stTabs [data-baseweb="tab-list"] { 
+            flex-wrap: nowrap !important; 
+            overflow-x: auto !important; 
+            padding-bottom: 10px !important;
+        }
+        .stTabs [data-baseweb="tab"] { 
+            padding: 8px 12px !important; 
+            white-space: nowrap !important; 
+            font-size: 14px !important; 
+        }
+        
+        .stButton>button { padding: 8px 16px !important; font-size: 14px !important; }
+        
+        .stMarkdown table { display: block !important; overflow-x: auto !important; white-space: nowrap !important; }
+        
+        [data-testid="stChatMessage"] { padding: 10px !important; }
     }
 </style>
 """
