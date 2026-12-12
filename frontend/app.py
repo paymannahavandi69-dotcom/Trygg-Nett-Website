@@ -134,14 +134,28 @@ custom_css = """
         border: 1px solid #334155 !important;
     }
 
-    /* ULTIMATE FIX FOR ALERTS */
-    [data-testid="stAlert"], [data-testid="stException"], div[role="alert"], div[data-baseweb="toast"] {
+    div[data-testid="stAlert"], 
+    div[data-testid="stAlertContentSuccess"], 
+    div[data-testid="stAlertContentError"], 
+    div[data-testid="stAlertContentInfo"], 
+    div[data-testid="stAlertContentWarning"],
+    .stAlert {
         background-color: #1e293b !important;
         border: 1px solid #334155 !important;
         border-radius: 10px !important;
-    }
-    [data-testid="stAlert"] *, [data-testid="stException"] *, div[role="alert"] *, div[data-baseweb="toast"] * {
         color: #ffffff !important;
+    }
+
+    div[data-testid="stAlert"] *, 
+    div[data-testid="stAlertContentSuccess"] *, 
+    div[data-testid="stAlertContentError"] *,
+    .stAlert * {
+        color: #ffffff !important;
+        fill: #ffffff !important;
+    }
+
+    div[data-testid="stAlert"] svg {
+        fill: #3b82f6 !important;
     }
 
     [data-testid="stChatInput"] {
