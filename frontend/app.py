@@ -23,7 +23,7 @@ def start_backend():
 
 start_backend()
 
-st.set_page_config(page_title="Trygg Nett AI", page_icon="🛡️", layout="wide", initial_sidebar_state="auto")
+st.set_page_config(page_title="Trygg Nett AI", page_icon="🛡️", layout="wide", initial_sidebar_state="expanded")
 
 custom_css = """
 <style>
@@ -193,34 +193,68 @@ custom_css = """
     audio { width: 100% !important; background-color: #1e293b !important; border-radius: 10px !important; }
 
     @media (max-width: 768px) {
-        .block-container {
-            padding-left: 1rem !important;
-            padding-right: 1rem !important;
-            padding-top: 1rem !important;
+        [data-testid="stSidebar"] {
+            width: 250px !important;
+            min-width: 250px !important;
+            max-width: 250px !important;
+            position: fixed !important;
+            left: 0 !important;
+            top: 0 !important;
+            bottom: 0 !important;
+            z-index: 99999 !important;
+            overflow-y: auto !important;
         }
 
-        .custom-header { flex-direction: column; text-align: center; gap: 10px; padding: 15px 10px; margin-top: 40px; }
-        .header-title { font-size: 18px !important; }
+        .block-container {
+            margin-left: 250px !important;
+            width: calc(100vw - 250px) !important;
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+            padding-top: 10px !important;
+        }
+        
+        [data-testid="stSidebar"][aria-expanded="false"] ~ section .block-container {
+             margin-left: 0 !important;
+             width: 100vw !important;
+        }
+
+        .custom-header { 
+            flex-direction: column !important; 
+            text-align: center !important; 
+            gap: 10px !important; 
+            padding: 10px !important; 
+            margin-top: 45px !important; 
+        }
+        
+        .header-title { font-size: 16px !important; }
         .header-right { font-size: 12px !important; padding: 5px 10px !important; }
         
-        .stApp h1 { font-size: 1.8rem !important; }
-        .stApp h2 { font-size: 1.5rem !important; }
-        .stApp h3 { font-size: 1.2rem !important; }
-        .stApp p, .stApp span, .stApp li { font-size: 14px !important; line-height: 1.4 !important; }
+        .stApp h1 { font-size: 1.5rem !important; }
+        .stApp h2 { font-size: 1.2rem !important; }
+        .stApp h3 { font-size: 1rem !important; }
+        .stApp p, .stApp span, .stApp li { font-size: 12px !important; line-height: 1.3 !important; }
         
         .stTabs [data-baseweb="tab-list"] { 
             flex-wrap: nowrap !important; 
             overflow-x: auto !important; 
-            padding-bottom: 10px !important;
+            display: flex !important;
+            gap: 5px !important;
+            width: 100% !important;
+            padding-bottom: 5px !important;
         }
         .stTabs [data-baseweb="tab"] { 
-            padding: 8px 12px !important; 
+            padding: 8px 10px !important; 
             white-space: nowrap !important; 
-            font-size: 14px !important; 
+            font-size: 12px !important; 
         }
         
-        .stButton>button { padding: 8px 16px !important; font-size: 14px !important; }
+        .stButton>button { padding: 8px 10px !important; font-size: 12px !important; }
         
+        [data-testid="column"] {
+            flex: 1 1 calc(50% - 10px) !important;
+            min-width: unset !important;
+        }
+
         .stMarkdown table { display: block !important; overflow-x: auto !important; white-space: nowrap !important; }
         
         [data-testid="stChatMessage"] { padding: 10px !important; }
