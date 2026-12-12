@@ -30,6 +30,18 @@ custom_css = """
     .stApp {
         background: linear-gradient(135deg, #0b0f19 0%, #1a2332 100%) !important;
     }
+    
+    header, [data-testid="stHeader"] {
+        display: none !important;
+        background-color: transparent !important;
+        height: 0 !important;
+    }
+    
+    .block-container {
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+    }
+    
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
 
@@ -65,9 +77,8 @@ custom_css = """
         padding: 15px 20px;
         background-color: rgba(15, 23, 42, 0.8);
         backdrop-filter: blur(10px);
-        border-bottom: 1px solid #334155;
+        border: 1px solid #334155;
         border-radius: 15px;
-        margin-top: 10px;
         margin-bottom: 20px;
     }
     
