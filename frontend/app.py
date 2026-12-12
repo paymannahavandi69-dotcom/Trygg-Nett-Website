@@ -36,6 +36,32 @@ custom_css = """
         background: none !important;
         box-shadow: none !important;
     }
+
+    [data-testid="stToolbar"] {
+        background-color: transparent !important;
+    }
+
+    [data-testid="stToolbar"] button, 
+    header button,
+    .stDeployButton {
+        background-color: #1e293b !important;
+        color: #ffffff !important;
+        border: 1px solid #475569 !important;
+        border-radius: 8px !important;
+    }
+    
+    [data-testid="stToolbar"] button *, 
+    header button *,
+    .stDeployButton * {
+        color: #ffffff !important;
+        fill: #ffffff !important;
+    }
+
+    [data-testid="stToolbar"] button:hover, 
+    header button:hover {
+        background-color: #3b82f6 !important;
+        border-color: #3b82f6 !important;
+    }
     
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
@@ -97,10 +123,16 @@ custom_css = """
     .header-left { display: flex; align-items: center; gap: 15px; }
     .header-logo { font-size: 28px; }
     .header-title { font-size: 22px; font-weight: bold; color: #ffffff !important; letter-spacing: 1px; }
+    
     .header-right {
-        font-size: 14px; color: #3b82f6 !important; font-weight: 600;
-        background: rgba(59, 130, 246, 0.1); padding: 8px 15px;
-        border-radius: 20px; border: 1px solid rgba(59, 130, 246, 0.3);
+        font-size: 14px; 
+        color: #ffffff !important; 
+        font-weight: bold !important;
+        background: #3b82f6 !important; 
+        padding: 8px 15px;
+        border-radius: 20px; 
+        border: 1px solid #60a5fa !important;
+        box-shadow: 0 0 10px rgba(59, 130, 246, 0.5) !important;
     }
 
     .custom-footer {
