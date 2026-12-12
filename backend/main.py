@@ -10,10 +10,11 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.messages import HumanMessage
-from fastapi.responses import StreamingResponse
+from fastapi.responses import Response
 import edge_tts
 import os
 import base64
+import io
 from dotenv import load_dotenv
 
 from agents.crew_setup import get_new_crew
@@ -71,11 +72,14 @@ async def generate_audio(request: AudioRequest):
     try:
         voice = "nb-NO-PernilleNeural"
         communicate = edge_tts.Communicate(request.text, voice)
-        async def stream_audio():
-            async for chunk in communicate.stream():
-                if chunk["type"] == "audio":
-                    yield chunk["data"]
-        return StreamingResponse(stream_audio(), media_type="audio/mpeg")
+        
+        audio_data = io.BytesIO()
+        async for chunk in communicate.stream():
+            if chunk["type"] == "audio":
+                audio_data.write(chunk["data"])
+                
+        audio_data.seek(0)
+        return Response(content=audio_data.read(), media_type="audio/mpeg")
     except Exception as e:
         return {"error": str(e)}
 
