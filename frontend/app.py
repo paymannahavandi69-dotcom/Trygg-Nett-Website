@@ -38,9 +38,59 @@ custom_css = """
         color: #ffffff !important;
     }
 
+    .custom-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background-color: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid #334155;
+        border-radius: 0 0 15px 15px;
+        margin-top: -60px;
+        margin-bottom: 30px;
+    }
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    .header-logo {
+        font-size: 24px;
+    }
+    .header-title {
+        font-size: 20px;
+        font-weight: bold;
+        color: #ffffff !important;
+        letter-spacing: 1px;
+    }
+    .header-right {
+        font-size: 14px;
+        color: #3b82f6 !important;
+        font-weight: 600;
+        background: rgba(59, 130, 246, 0.1);
+        padding: 5px 15px;
+        border-radius: 20px;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .custom-footer {
+        text-align: center;
+        padding: 20px;
+        margin-top: 50px;
+        border-top: 1px solid #334155;
+        font-size: 14px;
+        color: #94a3b8 !important;
+    }
+    .custom-footer a {
+        color: #3b82f6 !important;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
     [data-testid="stSidebar"] {
         background-color: #0f172a !important;
-        border-right: 1px solid rgba(255,255,255,0.1);
+        border-right: 1px solid #334155;
     }
 
     [data-testid="stSidebar"] [data-testid="stExpander"] {
@@ -95,6 +145,7 @@ custom_css = """
         padding: 10px 24px;
         font-weight: 600;
         box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        width: 100%;
     }
 
     textarea, .stChatInput textarea {
@@ -195,12 +246,25 @@ custom_css = """
 """
 st.markdown(custom_css, unsafe_allow_html=True)
 
+header_html = """
+<div class="custom-header">
+    <div class="header-left">
+        <span class="header-logo">🛡️</span>
+        <span class="header-title">Trygg Nett AI Dashboard</span>
+    </div>
+    <div class="header-right">
+        ● System Online
+    </div>
+</div>
+"""
+st.markdown(header_html, unsafe_allow_html=True)
+
 with st.sidebar:
-    st.markdown("<h2 style='text-align: center;'>Trygg Nett AI</h2>", unsafe_allow_html=True)
-    st.markdown("<p style='text-align: center; font-size: 0.9rem;'>Advanced AI System</p>", unsafe_allow_html=True)
-    st.markdown("---")
+    st.markdown("<h2 style='text-align: center; margin-bottom: 0;'>Trygg Nett</h2>", unsafe_allow_html=True)
+    st.markdown("<p style='text-align: center; font-size: 0.8rem; color: #94a3b8;'>Enterprise AI Panel</p>", unsafe_allow_html=True)
+    st.divider()
     
-    st.markdown("### 🏢 Om Trygg Nett")
+    st.markdown("### 🏢 Om Selskapet")
     st.markdown("Din trygge IT-partner. Vi leverer praktiske og tilpassede tekniske løsninger for små og mellomstore bedrifter i Oslo, Akershus og hele Norge.")
     
     with st.expander("💻 IT-support"):
@@ -227,18 +291,28 @@ with st.sidebar:
         st.image("https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=300&q=80", use_container_width=True)
         st.write("Profesjonelle nettsider og skreddersydd programvare.")
     
-    st.markdown("---")
+    st.divider()
     st.markdown("### 👨‍💻 Utvikler:")
     st.markdown("**Payman Nahavandi**")
+    st.markdown("Freelance AI & Backend Engineer")
     st.markdown("[GitHub Profil](https://github.com/paymannahavandi69-dotcom)")
-
-st.markdown("<h1 style='text-align: left; margin-bottom: 30px;'>Velkommen til Trygg Nett AI! 👋</h1>", unsafe_allow_html=True)
+    
+    st.divider()
+    if st.button("🚪 Logg ut / Reset"):
+        st.session_state.clear()
+        st.rerun()
 
 tab1, tab2, tab3 = st.tabs(["🤖 AI-Assistent (RAG)", "📊 Konkurrentanalyse (CrewAI)", "📄 Dokumentanalyse (OCR)"])
 
 with tab1:
-    st.header("AI-Assistent")
-    st.write("Spør meg om hva som helst om Trygg Nett og våre tjenester.")
+    col_title, col_clear = st.columns([4, 1])
+    with col_title:
+        st.header("AI-Assistent")
+        st.write("Spør meg om hva som helst om Trygg Nett og våre tjenester.")
+    with col_clear:
+        if st.button("🗑️ Tøm chat"):
+            st.session_state.meldinger = []
+            st.rerun()
     
     if "meldinger" not in st.session_state:
         st.session_state.meldinger = []
@@ -253,7 +327,7 @@ with tab1:
     audio_value = st.audio_input("Ta opp en melding")
     
     if audio_value:
-        if st.button("🚀 Send til AI"):
+        if st.button("🚀 Send lyd til AI"):
             with st.spinner("Transkriberer lyd og tenker..."):
                 try:
                     files = {"file": ("audio.wav", audio_value.getvalue(), "audio/wav")}
@@ -279,8 +353,6 @@ with tab1:
                                     st.error(response_data.get("error", "Ukjent feil"))
                         elif "error" in trans_data:
                             st.error(f"Server feil: {trans_data['error']}")
-                        else:
-                            st.error("Kunne ikke forstå lyden.")
                     else:
                         st.error(f"HTTP Feil: {trans_response.status_code}")
                 except Exception as e:
@@ -311,16 +383,13 @@ with tab1:
 
 with tab2:
     st.header("Konkurrentanalyse")
-    col1, col2 = st.columns([1, 1])
     
-    with col1:
-        st.subheader("Ny Rapport")
-        st.write("Generer en profesjonell rapport om konkurrentene.")
-        if st.button("Generer Ny Rapport", use_container_width=True):
+    col_btn1, col_btn2 = st.columns([1, 1])
+    with col_btn1:
+        if st.button("📊 Generer Ny Rapport"):
             with st.spinner("CrewAI jobber... Dette kan ta noen minutter."):
                 try:
                     response = requests.post("http://127.0.0.1:8000/api/generate-report", timeout=600)
-                    
                     if response.status_code == 200:
                         data = response.json()
                         if "rapport" in data:
@@ -328,47 +397,45 @@ with tab2:
                             st.success("Ny rapport generert og lagret!")
                         else:
                             st.error(f"Feil fra backend: {data.get('error')}")
-                except requests.exceptions.Timeout:
-                    st.error("Forespørselen tok for lang tid.")
                 except Exception as e:
                     st.error(f"Feil ved tilkobling: {e}")
-
-        if "generert_rapport" in st.session_state:
-            st.markdown("---")
-            st.subheader("Siste Rapport:")
-            st.markdown(st.session_state.generert_rapport.replace("<br>", "\n"))
-            
-            if st.button("🔊 Hør på den siste rapporten", use_container_width=True):
-                with st.spinner("Genererer lyd..."):
-                    try:
-                        audio_response = requests.post(
-                            "http://127.0.0.1:8000/api/generate-audio",
-                            json={"text": st.session_state.generert_rapport[:1000]},
-                            timeout=30
-                        )
-                        if audio_response.status_code == 200:
-                            st.audio(audio_response.content, format="audio/mp3")
-                    except Exception as e:
-                        st.error(f"Feil: {e}")
-
-    with col2:
-        st.subheader("📚 Rapportarkiv")
-        st.write("Tidligere genererte rapporter.")
-        
-        if st.button("Oppdater Historikk", use_container_width=True):
+                    
+    with col_btn2:
+        if st.button("🔄 Oppdater Historikk"):
             try:
                 response = requests.get("http://127.0.0.1:8000/api/reports/history", timeout=10)
                 if response.status_code == 200:
                     st.session_state.historikk = response.json()
+                    st.success("Historikk oppdatert!")
                 else:
                     st.error("Kunne ikke hente historikk.")
             except Exception as e:
                 st.error(f"Feil: {e}")
 
-        if "historikk" in st.session_state:
-            for report in st.session_state.historikk:
-                with st.expander(f"Rapport ID: {report['id']} - {report['created_at']}"):
-                    st.markdown(report['content'].replace("<br>", "\n"))
+    if "generert_rapport" in st.session_state:
+        st.markdown("---")
+        st.subheader("Siste Rapport:")
+        st.markdown(st.session_state.generert_rapport.replace("<br>", "\n"))
+        
+        if st.button("🔊 Hør på den siste rapporten"):
+            with st.spinner("Genererer lyd..."):
+                try:
+                    audio_response = requests.post(
+                        "http://127.0.0.1:8000/api/generate-audio",
+                        json={"text": st.session_state.generert_rapport[:1000]},
+                        timeout=30
+                    )
+                    if audio_response.status_code == 200:
+                        st.audio(audio_response.content, format="audio/mp3")
+                except Exception as e:
+                    st.error(f"Feil: {e}")
+
+    if "historikk" in st.session_state:
+        st.markdown("---")
+        st.subheader("📚 Rapportarkiv")
+        for report in st.session_state.historikk:
+            with st.expander(f"Rapport ID: {report['id']} - {report['created_at']}"):
+                st.markdown(report['content'].replace("<br>", "\n"))
 
 with tab3:
     st.header("📄 Dokumentanalyse (OCR)")
@@ -379,7 +446,7 @@ with tab3:
     if uploaded_file is not None:
         st.image(uploaded_file, caption="Opplastet bilde", use_container_width=True)
         
-        if st.button("Analyser Bilde", use_container_width=True):
+        if st.button("🔍 Analyser Bilde"):
             with st.spinner("AI analyserer bildet..."):
                 try:
                     files = {"file": (uploaded_file.name, uploaded_file.getvalue(), uploaded_file.type)}
@@ -394,3 +461,11 @@ with tab3:
                             st.error(f"Feil: {data.get('error')}")
                 except Exception as e:
                     st.error(f"Feil ved tilkobling: {e}")
+
+footer_html = """
+<div class="custom-footer">
+    <p>© 2026 Trygg Nett AS. Utviklet av <a href="https://github.com/paymannahavandi69-dotcom" target="_blank">Payman Nahavandi</a>.</p>
+    <p style="font-size: 12px; margin-top: 5px;">Powered by Streamlit, FastAPI & Groq AI</p>
+</div>
+"""
+st.markdown(footer_html, unsafe_allow_html=True)
