@@ -34,7 +34,7 @@ custom_css = """
     footer {visibility: hidden;}
     header {visibility: hidden;}
 
-    .stApp p, .stApp span, .stApp label, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp div {
+    .stApp p, .stApp span, .stApp label, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
         color: #ffffff !important;
     }
 
@@ -48,6 +48,24 @@ custom_css = """
         border: 1px solid #334155 !important;
         border-radius: 10px !important;
         margin-bottom: 10px;
+    }
+
+    [data-testid="stExpander"] {
+        background-color: #1e293b !important;
+        border: 1px solid #334155 !important;
+        border-radius: 10px !important;
+    }
+    [data-testid="stExpander"] summary {
+        background-color: #0f172a !important;
+    }
+    [data-testid="stExpander"] summary * {
+        color: #ffffff !important;
+    }
+    [data-testid="stExpander"] div[role="region"] {
+        background-color: #1e293b !important;
+    }
+    [data-testid="stExpander"] div[role="region"] * {
+        color: #ffffff !important;
     }
 
     .stTabs [data-baseweb="tab-list"] {
@@ -64,7 +82,7 @@ custom_css = """
         background-color: #3b82f6 !important;
         border: 1px solid #3b82f6 !important;
     }
-    .stTabs [aria-selected="true"] p {
+    .stTabs [aria-selected="true"] * {
         color: #ffffff !important;
         font-weight: bold !important;
     }
@@ -97,11 +115,16 @@ custom_css = """
         color: #ffffff !important;
     }
 
-    [data-testid="stFileUploaderDropzone"] {
+    [data-testid="stFileUploader"] section {
         background-color: #1e293b !important;
         border: 2px dashed #3b82f6 !important;
+        border-radius: 10px !important;
     }
-    [data-testid="stFileUploaderDropzone"] * {
+    [data-testid="stFileUploader"] section * {
+        color: #ffffff !important;
+    }
+    [data-testid="stFileUploader"] section button {
+        background-color: #3b82f6 !important;
         color: #ffffff !important;
     }
 
@@ -119,24 +142,30 @@ custom_css = """
         color: #ffffff !important;
     }
 
-    table {
+    .stMarkdown table {
         width: 100% !important;
         border-collapse: collapse !important;
         margin: 15px 0 !important;
         background-color: #1e293b !important;
     }
-    th {
+    .stMarkdown th {
         background-color: #0f172a !important;
-        color: #60a5fa !important;
+        color: #ffffff !important;
         border: 1px solid #334155 !important;
         padding: 12px !important;
         font-weight: bold !important;
     }
-    td {
+    .stMarkdown td {
         background-color: #1e293b !important;
         color: #ffffff !important;
         border: 1px solid #334155 !important;
         padding: 10px !important;
+    }
+
+    audio {
+        width: 100% !important;
+        background-color: #1e293b !important;
+        border-radius: 10px !important;
     }
 </style>
 """
