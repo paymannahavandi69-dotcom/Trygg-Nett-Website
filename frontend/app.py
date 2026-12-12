@@ -142,6 +142,14 @@ custom_css = """
         color: #ffffff !important;
     }
 
+    [data-testid="stChatInput"] {
+        background-color: #0b0f19 !important;
+    }
+    [data-testid="stChatInput"] > div {
+        background-color: #1e293b !important;
+        border: 1px solid #334155 !important;
+    }
+
     .stMarkdown table {
         width: 100% !important;
         border-collapse: collapse !important;
@@ -253,10 +261,12 @@ with tab1:
                                     st.session_state.meldinger.append({"rolle": "assistant", "innhold": svar})
                                 else:
                                     st.error(response_data.get("error", "Ukjent feil"))
+                        elif "error" in trans_data:
+                            st.error(f"Server feil: {trans_data['error']}")
                         else:
                             st.error("Kunne ikke forstå lyden.")
                     else:
-                        st.error("Feil ved transkribering på serveren.")
+                        st.error(f"HTTP Feil: {trans_response.status_code}")
                 except Exception as e:
                     st.error(f"Feil ved tilkobling: {e}")
 
