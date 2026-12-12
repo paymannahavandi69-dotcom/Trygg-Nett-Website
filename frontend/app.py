@@ -32,14 +32,9 @@ custom_css = """
     }
     
     header, [data-testid="stHeader"] {
-        display: none !important;
         background-color: transparent !important;
-        height: 0 !important;
-    }
-    
-    .block-container {
-        padding-top: 1rem !important;
-        padding-bottom: 1rem !important;
+        background: none !important;
+        box-shadow: none !important;
     }
     
     #MainMenu {visibility: hidden;}
@@ -50,20 +45,55 @@ custom_css = """
         visibility: visible !important;
         z-index: 9999999 !important;
         background-color: #1e293b !important;
-        color: #ffffff !important;
-        border-radius: 50% !important;
-        padding: 8px !important;
+        border-radius: 8px !important;
+        padding: 8px 12px !important;
         top: 15px !important;
         left: 15px !important;
         box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
-        border: 1px solid #334155 !important;
+        border: 1px solid #475569 !important;
+    }
+    [data-testid="collapsedControl"]:hover {
+        background-color: #3b82f6 !important;
+        border-color: #3b82f6 !important;
     }
     [data-testid="collapsedControl"] svg {
         fill: #ffffff !important;
         color: #ffffff !important;
+        width: 20px !important;
+        height: 20px !important;
     }
-    [data-testid="collapsedControl"]:hover {
+
+    [data-testid="stSidebarCollapseButton"] {
+        background-color: #1e293b !important;
+        border-radius: 8px !important;
+        border: 1px solid #475569 !important;
+        margin-top: 10px !important;
+    }
+    [data-testid="stSidebarCollapseButton"]:hover {
         background-color: #3b82f6 !important;
+    }
+    [data-testid="stSidebarCollapseButton"] svg {
+        fill: #ffffff !important;
+        color: #ffffff !important;
+    }
+
+    .stButton>button, div[data-testid="stForm"] button {
+        background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%) !important;
+        color: white !important; 
+        border: 1px solid #475569 !important; 
+        border-radius: 10px;
+        padding: 10px 24px; 
+        font-weight: 600; 
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        width: 100%;
+    }
+    
+    .stButton>button[kind="secondary"] {
+        background: #1e293b !important;
+        border: 1px solid #475569 !important;
+    }
+    .stButton>button[kind="secondary"]:hover {
+        background: #334155 !important;
     }
 
     .stApp p, .stApp span, .stApp label, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
@@ -126,13 +156,6 @@ custom_css = """
     }
     .stTabs [aria-selected="true"] { background-color: #3b82f6 !important; border: 1px solid #3b82f6 !important; }
     .stTabs [aria-selected="true"] * { color: #ffffff !important; font-weight: bold !important; }
-
-    .stButton>button, div[data-testid="stForm"] button {
-        background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%) !important;
-        color: white !important; border: none !important; border-radius: 10px;
-        padding: 10px 24px; font-weight: 600; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
-        width: 100%;
-    }
 
     textarea, .stChatInput textarea {
         background-color: #1e293b !important; border: 1px solid #334155 !important;
