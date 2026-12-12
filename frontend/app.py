@@ -37,8 +37,8 @@ custom_css = """
         display: block !important;
         visibility: visible !important;
         z-index: 9999999 !important;
-        color: #ffffff !important;
         background-color: #1e293b !important;
+        color: #ffffff !important;
         border-radius: 50% !important;
         padding: 8px !important;
         top: 15px !important;
@@ -48,6 +48,10 @@ custom_css = """
     }
     [data-testid="collapsedControl"] svg {
         fill: #ffffff !important;
+        color: #ffffff !important;
+    }
+    [data-testid="collapsedControl"]:hover {
+        background-color: #3b82f6 !important;
     }
 
     .stApp p, .stApp span, .stApp label, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
