@@ -8,6 +8,7 @@ An advanced, full-stack AI dashboard developed for **Trygg Nett** (a Norwegian I
 *   📊 **Automated Competitor Analysis (CrewAI):** A multi-agent team (Researcher + Writer) that autonomously searches the web, analyzes competitors' pricing and services, and generates a strategic daily report in Norwegian.
 *   📄 **Document Analysis (OCR):** Users can upload images of invoices or documents, and the system uses Groq's Vision model to extract text instantly.
 *   🔊 **Voice AI (TTS):** Converts text reports into high-quality Norwegian audio using Edge-TTS, allowing users to listen to insights on the go.
+*   🎙️ **Voice Input (STT):** Users can speak directly to the AI assistant using their microphone. The system uses Groq's Whisper model to transcribe speech to text in real-time, enabling a seamless hands-free experience.
 *   🛡️ **AI Security (Guardrails):** Implements prompt injection protection to ensure the AI only responds to safe and authorized queries.
 *   🔐 **Authentication (JWT):** Secure backend authentication using OAuth2 and JWT (Disabled for the public demo to allow easy access).
 
