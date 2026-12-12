@@ -23,7 +23,7 @@ def start_backend():
 
 start_backend()
 
-st.set_page_config(page_title="Trygg Nett AI Panel", page_icon="🛡️", layout="wide")
+st.set_page_config(page_title="Trygg Nett AI", page_icon="🛡️", layout="wide", initial_sidebar_state="expanded")
 
 custom_css = """
 <style>
@@ -32,7 +32,14 @@ custom_css = """
     }
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
-    header {visibility: hidden;}
+
+    [data-testid="collapsedControl"] {
+        color: #ffffff !important;
+        background-color: #1e293b !important;
+        border-radius: 10px !important;
+        padding: 10px !important;
+        top: 15px !important;
+    }
 
     .stApp p, .stApp span, .stApp label, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
         color: #ffffff !important;
@@ -42,51 +49,39 @@ custom_css = """
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 15px 30px;
+        padding: 15px 20px;
         background-color: rgba(15, 23, 42, 0.8);
         backdrop-filter: blur(10px);
         border-bottom: 1px solid #334155;
-        border-radius: 0 0 15px 15px;
-        margin-top: -60px;
-        margin-bottom: 30px;
+        border-radius: 15px;
+        margin-top: 10px;
+        margin-bottom: 20px;
     }
-    .header-left {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-    }
-    .header-logo {
-        font-size: 24px;
-    }
-    .header-title {
-        font-size: 20px;
-        font-weight: bold;
-        color: #ffffff !important;
-        letter-spacing: 1px;
-    }
+    
+    .header-left { display: flex; align-items: center; gap: 15px; }
+    .header-logo { font-size: 28px; }
+    .header-title { font-size: 22px; font-weight: bold; color: #ffffff !important; letter-spacing: 1px; }
     .header-right {
-        font-size: 14px;
-        color: #3b82f6 !important;
-        font-weight: 600;
-        background: rgba(59, 130, 246, 0.1);
-        padding: 5px 15px;
-        border-radius: 20px;
-        border: 1px solid rgba(59, 130, 246, 0.3);
+        font-size: 14px; color: #3b82f6 !important; font-weight: 600;
+        background: rgba(59, 130, 246, 0.1); padding: 8px 15px;
+        border-radius: 20px; border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .nav-toolbar {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        background: rgba(30, 41, 59, 0.5);
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #334155;
     }
 
     .custom-footer {
-        text-align: center;
-        padding: 20px;
-        margin-top: 50px;
-        border-top: 1px solid #334155;
-        font-size: 14px;
-        color: #94a3b8 !important;
+        text-align: center; padding: 20px; margin-top: 50px;
+        border-top: 1px solid #334155; font-size: 14px; color: #94a3b8 !important;
     }
-    .custom-footer a {
-        color: #3b82f6 !important;
-        text-decoration: none;
-        font-weight: bold;
-    }
+    .custom-footer a { color: #3b82f6 !important; text-decoration: none; font-weight: bold; }
 
     [data-testid="stSidebar"] {
         background-color: #0f172a !important;
@@ -105,142 +100,68 @@ custom_css = """
         border: 1px solid #334155 !important;
         border-radius: 10px !important;
     }
-    [data-testid="stExpander"] summary {
-        background-color: #0f172a !important;
-    }
-    [data-testid="stExpander"] summary * {
-        color: #ffffff !important;
-    }
-    [data-testid="stExpander"] div[role="region"] {
-        background-color: #1e293b !important;
-    }
-    [data-testid="stExpander"] div[role="region"] * {
-        color: #ffffff !important;
-    }
+    [data-testid="stExpander"] summary { background-color: #0f172a !important; }
+    [data-testid="stExpander"] summary * { color: #ffffff !important; }
+    [data-testid="stExpander"] div[role="region"] { background-color: #1e293b !important; }
+    [data-testid="stExpander"] div[role="region"] * { color: #ffffff !important; }
 
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 10px;
-        background-color: transparent;
-    }
+    .stTabs [data-baseweb="tab-list"] { gap: 10px; background-color: transparent; flex-wrap: wrap; }
     .stTabs [data-baseweb="tab"] {
-        background-color: #1e293b !important;
-        border-radius: 10px;
-        padding: 10px 20px;
-        border: 1px solid #334155 !important;
+        background-color: #1e293b !important; border-radius: 10px;
+        padding: 10px 20px; border: 1px solid #334155 !important;
     }
-    .stTabs [aria-selected="true"] {
-        background-color: #3b82f6 !important;
-        border: 1px solid #3b82f6 !important;
-    }
-    .stTabs [aria-selected="true"] * {
-        color: #ffffff !important;
-        font-weight: bold !important;
-    }
+    .stTabs [aria-selected="true"] { background-color: #3b82f6 !important; border: 1px solid #3b82f6 !important; }
+    .stTabs [aria-selected="true"] * { color: #ffffff !important; font-weight: bold !important; }
 
     .stButton>button, div[data-testid="stForm"] button {
         background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%) !important;
-        color: white !important;
-        border: none !important;
-        border-radius: 10px;
-        padding: 10px 24px;
-        font-weight: 600;
-        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        color: white !important; border: none !important; border-radius: 10px;
+        padding: 10px 24px; font-weight: 600; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
         width: 100%;
     }
 
     textarea, .stChatInput textarea {
-        background-color: #1e293b !important;
-        border: 1px solid #334155 !important;
-        color: #ffffff !important;
-        -webkit-text-fill-color: #ffffff !important;
-        border-radius: 10px !important;
+        background-color: #1e293b !important; border: 1px solid #334155 !important;
+        color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; border-radius: 10px !important;
     }
 
     [data-testid="stChatMessage"] {
-        background-color: #1e293b !important;
-        border: 1px solid #334155 !important;
-        border-radius: 15px !important;
+        background-color: #1e293b !important; border: 1px solid #334155 !important; border-radius: 15px !important;
     }
-    
-    [data-testid="stChatMessageContent"] * {
-        color: #ffffff !important;
-    }
+    [data-testid="stChatMessageContent"] * { color: #ffffff !important; }
 
     [data-testid="stFileUploader"] section {
-        background-color: #1e293b !important;
-        border: 2px dashed #3b82f6 !important;
-        border-radius: 10px !important;
+        background-color: #1e293b !important; border: 2px dashed #3b82f6 !important; border-radius: 10px !important;
     }
-    [data-testid="stFileUploader"] section * {
-        color: #ffffff !important;
-    }
-    [data-testid="stFileUploader"] section button {
-        background-color: #3b82f6 !important;
-        color: #ffffff !important;
-    }
+    [data-testid="stFileUploader"] section * { color: #ffffff !important; }
+    [data-testid="stFileUploader"] section button { background-color: #3b82f6 !important; color: #ffffff !important; }
 
-    .stTextArea textarea {
-        background-color: #1e293b !important;
-        color: #ffffff !important;
-        border: 1px solid #334155 !important;
-    }
+    .stTextArea textarea { background-color: #1e293b !important; color: #ffffff !important; border: 1px solid #334155 !important; }
 
-    div[data-testid="stAlert"], 
-    div[data-testid="stAlertContentSuccess"], 
-    div[data-testid="stAlertContentError"], 
-    div[data-testid="stAlertContentInfo"], 
-    div[data-testid="stAlertContentWarning"],
-    .stAlert {
-        background-color: #1e293b !important;
-        border: 1px solid #334155 !important;
-        border-radius: 10px !important;
-        color: #ffffff !important;
+    div[data-testid="stAlert"], div[data-testid="stAlertContentSuccess"], div[data-testid="stAlertContentError"], div[data-testid="stAlertContentInfo"], div[data-testid="stAlertContentWarning"], .stAlert {
+        background-color: #1e293b !important; border: 1px solid #334155 !important; border-radius: 10px !important; color: #ffffff !important;
     }
+    div[data-testid="stAlert"] *, div[data-testid="stAlertContentSuccess"] *, div[data-testid="stAlertContentError"] *, .stAlert * {
+        color: #ffffff !important; fill: #ffffff !important;
+    }
+    div[data-testid="stAlert"] svg { fill: #3b82f6 !important; }
 
-    div[data-testid="stAlert"] *, 
-    div[data-testid="stAlertContentSuccess"] *, 
-    div[data-testid="stAlertContentError"] *,
-    .stAlert * {
-        color: #ffffff !important;
-        fill: #ffffff !important;
-    }
+    [data-testid="stChatInput"] { background-color: #0b0f19 !important; }
+    [data-testid="stChatInput"] > div { background-color: #1e293b !important; border: 1px solid #334155 !important; }
 
-    div[data-testid="stAlert"] svg {
-        fill: #3b82f6 !important;
-    }
+    .stMarkdown table { width: 100% !important; border-collapse: collapse !important; margin: 15px 0 !important; background-color: #1e293b !important; }
+    .stMarkdown th { background-color: #0f172a !important; color: #ffffff !important; border: 1px solid #334155 !important; padding: 12px !important; font-weight: bold !important; }
+    .stMarkdown td { background-color: #1e293b !important; color: #ffffff !important; border: 1px solid #334155 !important; padding: 10px !important; }
 
-    [data-testid="stChatInput"] {
-        background-color: #0b0f19 !important;
-    }
-    [data-testid="stChatInput"] > div {
-        background-color: #1e293b !important;
-        border: 1px solid #334155 !important;
-    }
+    audio { width: 100% !important; background-color: #1e293b !important; border-radius: 10px !important; }
 
-    .stMarkdown table {
-        width: 100% !important;
-        border-collapse: collapse !important;
-        margin: 15px 0 !important;
-        background-color: #1e293b !important;
-    }
-    .stMarkdown th {
-        background-color: #0f172a !important;
-        color: #ffffff !important;
-        border: 1px solid #334155 !important;
-        padding: 12px !important;
-        font-weight: bold !important;
-    }
-    .stMarkdown td {
-        background-color: #1e293b !important;
-        color: #ffffff !important;
-        border: 1px solid #334155 !important;
-        padding: 10px !important;
-    }
-
-    audio {
-        width: 100% !important;
-        background-color: #1e293b !important;
-        border-radius: 10px !important;
+    @media (max-width: 768px) {
+        .custom-header { flex-direction: column; text-align: center; gap: 10px; padding: 15px 10px; }
+        .header-title { font-size: 18px; }
+        .header-right { font-size: 12px; padding: 5px 10px; }
+        .stTabs [data-baseweb="tab"] { padding: 8px 12px; font-size: 14px; }
+        .nav-toolbar { flex-direction: column; }
+        .stMarkdown table { display: block; overflow-x: auto; white-space: nowrap; }
     }
 </style>
 """
@@ -258,6 +179,15 @@ header_html = """
 </div>
 """
 st.markdown(header_html, unsafe_allow_html=True)
+
+col_nav1, col_nav2, col_nav3 = st.columns([1, 1, 4])
+with col_nav1:
+    if st.button("🔄 Refresh", use_container_width=True):
+        st.rerun()
+with col_nav2:
+    if st.button("🗑️ Clear All", use_container_width=True):
+        st.session_state.clear()
+        st.rerun()
 
 with st.sidebar:
     st.markdown("<h2 style='text-align: center; margin-bottom: 0;'>Trygg Nett</h2>", unsafe_allow_html=True)
@@ -296,11 +226,6 @@ with st.sidebar:
     st.markdown("**Payman Nahavandi**")
     st.markdown("Freelance AI & Backend Engineer")
     st.markdown("[GitHub Profil](https://github.com/paymannahavandi69-dotcom)")
-    
-    st.divider()
-    if st.button("🚪 Logg ut / Reset"):
-        st.session_state.clear()
-        st.rerun()
 
 tab1, tab2, tab3 = st.tabs(["🤖 AI-Assistent (RAG)", "📊 Konkurrentanalyse (CrewAI)", "📄 Dokumentanalyse (OCR)"])
 
