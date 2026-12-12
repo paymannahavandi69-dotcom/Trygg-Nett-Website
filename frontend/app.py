@@ -23,7 +23,7 @@ def start_backend():
 
 start_backend()
 
-st.set_page_config(page_title="Trygg Nett AI", page_icon="🛡️", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="Trygg Nett AI", page_icon="🛡️", layout="wide", initial_sidebar_state="auto")
 
 custom_css = """
 <style>
@@ -197,12 +197,6 @@ custom_css = """
             padding-left: 1rem !important;
             padding-right: 1rem !important;
             padding-top: 1rem !important;
-        }
-        
-        [data-testid="stSidebar"] {
-            width: 85vw !important;
-            min-width: unset !important;
-            max-width: unset !important;
         }
 
         .custom-header { flex-direction: column; text-align: center; gap: 10px; padding: 15px 10px; margin-top: 40px; }
