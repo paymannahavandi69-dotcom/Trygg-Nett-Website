@@ -16,6 +16,7 @@ import os
 import base64
 import io
 from dotenv import load_dotenv
+from groq import Groq
 
 from agents.crew_setup import get_new_crew
 from backend.database import SessionLocal, Report
@@ -126,5 +127,21 @@ async def ocr_image(file: UploadFile = File(...)):
         
         response = llm.invoke([message])
         return {"text": response.content}
+    except Exception as e:
+        return {"error": str(e)}
+
+@app.post("/api/transcribe")
+async def transcribe_audio(file: UploadFile = File(...)):
+    try:
+        client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+        audio_content = await file.read()
+        
+        transcription = client.audio.transcriptions.create(
+            file=(file.filename, audio_content),
+            model="whisper-large-v3",
+            response_format="text"
+        )
+        
+        return {"text": transcription}
     except Exception as e:
         return {"error": str(e)}

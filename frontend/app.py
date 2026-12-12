@@ -223,16 +223,51 @@ with tab1:
         with st.chat_message(melding["rolle"]):
             st.markdown(melding["innhold"])
 
-    bruker_input = st.chat_input("Skriv din melding her...")
+    st.write("---")
+    st.write("🎙️ **Taleassistent (Stemme):** Hold inne mikrofonen og snakk.")
+    
+    audio_value = st.audio_input("Ta opp en melding")
+    
+    if audio_value:
+        with st.spinner("Transkriberer lyd..."):
+            try:
+                files = {"file": ("audio.wav", audio_value.getvalue(), "audio/wav")}
+                trans_response = requests.post("http://127.0.0.1:8000/api/transcribe", files=files, timeout=60)
+                if trans_response.status_code == 200:
+                    trans_data = trans_response.json()
+                    if "text" in trans_data:
+                        st.success(f"Du sa: '{trans_data['text']}'")
+                        bruker_input = trans_data['text']
+                        
+                        st.session_state.meldinger.append({"rolle": "user", "innhold": bruker_input})
+                        with st.chat_message("user"):
+                            st.markdown(bruker_input)
+                        with st.chat_message("assistant"):
+                            with st.spinner("Tenker..."):
+                                response = requests.post("http://127.0.0.1:8000/api/chat", json={"melding": bruker_input}, timeout=60)
+                                response_data = response.json()
+                                if "svar" in response_data:
+                                    svar = response_data["svar"]
+                                    st.markdown(svar)
+                                    st.session_state.meldinger.append({"rolle": "assistant", "innhold": svar})
+                                else:
+                                    st.error(response_data.get("error", "Ukjent feil"))
+                    else:
+                        st.error("Kunne ikke forstå lyden.")
+            except Exception as e:
+                st.error(f"Feil ved transkribering: {e}")
 
-    if bruker_input:
-        st.session_state.meldinger.append({"rolle": "user", "innhold": bruker_input})
+    st.write("---")
+    bruker_input_text = st.chat_input("Skriv din melding her...")
+
+    if bruker_input_text:
+        st.session_state.meldinger.append({"rolle": "user", "innhold": bruker_input_text})
         with st.chat_message("user"):
-            st.markdown(bruker_input)
+            st.markdown(bruker_input_text)
         with st.chat_message("assistant"):
             with st.spinner("Tenker..."):
                 try:
-                    response = requests.post("http://127.0.0.1:8000/api/chat", json={"melding": bruker_input}, timeout=60)
+                    response = requests.post("http://127.0.0.1:8000/api/chat", json={"melding": bruker_input_text}, timeout=60)
                     response_data = response.json()
                     if "svar" in response_data:
                         svar = response_data["svar"]
