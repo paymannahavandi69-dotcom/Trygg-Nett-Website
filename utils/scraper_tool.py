@@ -1,6 +1,5 @@
 from crewai.tools import tool
 from langchain_community.tools import DuckDuckGoSearchRun
-from playwright.sync_api import sync_playwright
 
 @tool("Web Search Tool")
 def search_web(query: str) -> str:
@@ -13,15 +12,5 @@ def search_web(query: str) -> str:
 
 @tool("Advanced Web Scraper")
 def scrape_website(url: str) -> str:
-    """Scrapes the text content of a given website URL using a real browser to bypass bot protections."""
-    try:
-        with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
-            page = browser.new_page()
-            page.goto(url, timeout=15000)
-            page.wait_for_timeout(3000) 
-            text = page.evaluate("document.body.innerText")
-            browser.close()
-            return text[:5000] 
-    except Exception as e:
-        return f"Error scraping {url}: {str(e)}"
+    """A placeholder tool that returns a message instead of scraping to avoid Playwright dependency."""
+    return f"Web scraping is currently disabled for this environment. Please use the Web Search Tool instead."
